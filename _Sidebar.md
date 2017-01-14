@@ -1,6 +1,4 @@
-[Metrics Home](https://github.com/SouthForkResearch/CHaMP_Metrics/wiki)
-* Rationale and Background
-
+[Home](https://github.com/SouthForkResearch/SFR_Internal/wiki/Home)
 
 Tool Procedures: CHaMP Visits
   * [CHaMP Visit GDB Data Export](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMPDataExportTool)
@@ -10,6 +8,9 @@ Tool Procedures: CHaMP Visits
     * [RBT Hydro Prep Mode](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTHydroPrep)
     * [RBT Metrics](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTMetrics)
     * [RBT Validation](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTValidation)
+    * [RBT Data Prep](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTDataPrep)
+    * [RBT Troubleshooting](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTTroubleshooting)
+
   * AWS
     * [Sync Data From s3 to local](https://github.com/SouthForkResearch/SFR_Internal/wiki/SyncDataFromAWS)
     * [Sync Data From s3 to local-partial](https://github.com/SouthForkResearch/SFR_Internal/wiki/SyncDataFromAWS_Partial)
