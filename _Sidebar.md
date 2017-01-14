@@ -22,4 +22,7 @@ Tool Procedures: CHaMP Visits
   * [2014 survey](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMP_Repair_Process_2014_Visits)
   * [2015 survey](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMP_Repair_Process_2015_Visits)
 
+*GNAT Network Prep
+  * [Pre-processing and Extent](https://github.com/SouthForkResearch/SFR_Internal/wiki/HydrographyNetworkPrep_20161024)
+
 * LiDAR availability
