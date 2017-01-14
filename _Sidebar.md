@@ -1,15 +1,15 @@
 [Home](https://github.com/SouthForkResearch/SFR_Internal/wiki/Home)
 
-Tool Procedures: CHaMP Visits
-  * [CHaMP Visit GDB Data Export](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMPDataExportTool)
-  * [CHaMP Visit GDB Inventory](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTInventoryTool)
-  * RBT 
-    * [RBT Testing](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBT_Testing)
-    * [RBT Hydro Prep Mode](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTHydroPrep)
-    * [RBT Metrics](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTMetrics)
-    * [RBT Validation](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTValidation)
-    * [RBT Data Prep](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTDataPrep)
-    * [RBT Troubleshooting](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTTroubleshooting)
+CHaMP Visit GDBs
+* [CHaMP Visit GDB Data Export](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMPDataExportTool)
+* [CHaMP Visit GDB Inventory](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTInventoryTool)
+* RBT 
+  * [RBT Testing](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBT_Testing)
+  * [RBT Hydro Prep Mode](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTHydroPrep)
+  * [RBT Metrics](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTMetrics)
+  * [RBT Validation](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTValidation)
+  * [RBT Data Prep](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTDataPrep)
+  * [RBT Troubleshooting](https://github.com/SouthForkResearch/SFR_Internal/wiki/RBTTroubleshooting)
 
   * AWS
     * [Sync Data From s3 to local](https://github.com/SouthForkResearch/SFR_Internal/wiki/SyncDataFromAWS)
@@ -23,7 +23,7 @@ Tool Procedures: CHaMP Visits
   * [2014 survey](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMP_Repair_Process_2014_Visits)
   * [2015 survey](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMP_Repair_Process_2015_Visits)
 
-*GNAT Network Prep
+GNAT Network Prep
   * [Pre-processing and Extent](https://github.com/SouthForkResearch/SFR_Internal/wiki/HydrographyNetworkPrep_20161024)
 
-* LiDAR availability
+LiDAR availability
