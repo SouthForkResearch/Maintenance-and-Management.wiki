@@ -23,15 +23,14 @@ Updated 2/24/17
 <li><u>Orig_Con:</u> (Yes/No) Identifies the original connectivity of the features prior to any editing and is based on an initial run of the Check Network Connectivity tool.</li>
 <li><u>Braid:</u> (Yes/No) Identifies braids in the network (See GNAT processing).</li>
 		<ul type='a'>			
-			<li>A value of <strong>Yes</strong> means that the segment is a braid of the main river channel. You can remove braids to facilitate processing via the GNAT tools.</li>
+			<li><strong>Yes</strong> means that the segment is a braid of the main river channel. </li>
 		</ul>  
-	<li><u>SO100Add:</u> (Yes/No) Identifies streams which were added because they had a stream order value greater than 1 in the NHD 1 to 100K Version of hydrography beyond the initial perennial network extent from NHD 1 to 24k.</li>
-	<li><u>AddSegs:</u> (Yes/No) Identifies segments which have been added to produce connectivity in the working subset of the original network based on the following formula and on imagery review.</li>
+<li><u>SO100Add:</u> (Yes/No) Identifies streams added because they had a stream order value greater than 1 in the NHD 1 to 100K and were not included in the perennial network extent from NHD 1 to 24k.</li>
+<li><u>AddSegs:</u> (Yes/No) Identifies segments added to produce connectivity in the working subset of the original network based on the following formula and on imagery review. </li>
 		<ul type='a'>
-			<li>These segments will be digitized by user.</li>     
-			<li>The line must be digitized from upstream to downstream.</li>
-		</ul> 
-	<li><u>AddFrame:</u> (Yes/No) Identifies segments added because they fell under <strong>Target</strong> in the 2014 year of the frames beyond the perennial network from NHD 1 to 24k.</li>
+			<li>These segments were digitized by user from upstream to downstream and were not longer than XXX.  Imagery indicated presence of water.</li>     
+					</ul>
+<li><u>AddFrame:</u> (Yes/No) Identifies segments added because they were <strong>Target</strong> in the 2014 CHaMP frames but were not included in the perennial network from NHD 1 to 24k.</li>
 </ul>
 
 <hr>
@@ -50,11 +49,12 @@ Updated 2/24/17
 			<li>Oregon -41</li>
 			<li>Idaho - 16</li>
 		</ul>
-	<li>Check the <strong>Last Modified</strong> date of the data you will be downloading. If it is more recent than your last download, get a new set of data. Otherwise, you can use the one you have.</li>
+	<li>Check the <strong>Last Modified</strong> date of the data to confirm an update from the local copy is needed. </li>
 	<li>Click on the zip file and save. This will take several minutes to download.</li>
-	<li>Unzip the file and add the NHDFlowline shapefile to ArcGIS.</li>
-	<li>Clip the extent you wish to work with. <strong>Please Note:</strong> We recommend using a HUC 4 or 6 watershed to clip the hydrography depending on line density. If you try to work with a larger area, the time it takes to run the tools with increase dramatically.</li>
+	<li>Unzip the file and open the NHDFlowline shapefile in GIS.</li>
+	<li>Clip to the spatial extent of interest. ISEMP standard processing units are HUC 4 or 6 watershed, pending line density (large files will require more tool processing time)</li>
 	<li>Project the clipped network to UTM.</li>
+<li>Disable Z and M values.</li>
 </ul>
 <hr>
 
@@ -71,10 +71,8 @@ Updated 2/24/17
 <p><strong>Processing Steps:</strong></p>
 
 <ul type = '1'>
-	<li>Clip the NHD 1 to 24k shapefile or feature class to the watershed you will be working on. Smaller areas will run through the cleaning tools faster.</li>
-	<li>Use the ModelBuilder tool EP_FieldAdds_20160729 to perform the steps in this section or you can do them manually. All the fields will be populated with <strong>No</strong> except the <u>STHD_IP</u> and <u>CHNK_IP</u> fields which will be left blank by the aforementioned tool. If you do not use the tool, you need to do this manually.</li>
+	<li>Add the following fields to the NHD line shapefile.  (ISEMP Model Builder --EP_FieldAdds_20160729) and populate them with 'No', except  <u>STHD_IP</u> and <u>CHNK_IP</u>--leave these blank. </li>
 		<ul type='a'>
-			<li>Project the new feature class if it is in a Geographic projection and make sure the Z and M values are disabled.</li>
 			<li>Add field <u>PerNtwrk</u> (Text, 10).</li>
 			<li>Add field <u>OrigCon</u> (Text, 10).</li>
 			<li>Add field <u>AddSegs</u> (Text, 10).</li>
