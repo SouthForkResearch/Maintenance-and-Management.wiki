@@ -8,7 +8,8 @@ Updated 2/24/17
 
 <h2>FIELDS IN THE PROCESSED HYDROGRAPHY LAYER</h2>
 
-<u>GNIS_ID:</u> The official Geographic Names Information System feature id field from the NHD 1 to 24k file.
+<u>GNIS_ID:</u> The official Geographic Names Information System feature id field from the NHD 1 to 24k file.  
+
 <u>GNIS_Name:</u> The official Geographic Names Information System feature name field from the NHD 1 to 24k file.
 <u>FType:</u> The type of stream based on the NHD designations (3 number code).
 <u>FCode:</u> The code for stream type based on the NHD designations (6 number code).
