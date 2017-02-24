@@ -1,38 +1,36 @@
 
-<h1>HYDROGRAPHY GIS LAYER CREATION AND MAINTENANCE</h1>
+<h1>HYDROGRAPHY FRAME MAINTENANCE</h1>
 
 
-<h2>BACKGROUND OF TASK</h2>
-<p>When using GIS data, there are often subsets of the original data needed for different reasons. This causes problems when creating and maintaining data because it creates multiple versions of the same dataset. Subsequent updates to one dataset will not be reflected in other data subsets. A better option is to maintain the greatest extent of the features and then use field values to shrink the extent to the needs of specific users.</p>
+<h2>BACKGROUND</h2>
+<p>There are a variety of tools and goals within ISEMP and CHaMP that utilize the 1:24k NHD.  To maximize efficiency of maintaining the network geometry and extents required for the variety of questions, we have reviewed and updated the network integrity of the maximum extent required to meet the needs of all tools and programs. /p>
 
-<p>This document lists the steps to create a single dataset based on the NHD 1 to 24k version 931v220 or greater hydrography. Fields were added to a copy of the original hydrography to allow the ability to query out a subset of data which will run with the GNAT or other modeling tools.</p>
+<p>Here we document the processing steps to maintain the maximum ISEMP-CHaMP working extent of NHD 1 to 24k version 931v220 or greater hydrography. During this process, fields are added to a copy of the USGS version of 1:24k NHD hydrography and specific network quality assurance checks are made to meet the common input requirements of our network tools.</p>
 
-<h2>FIELDS ADDED TO HYDROGRAPHY LAYER</h2>
+<h2>FIELDS IN THE PROCESSED HYDROGRAPHY LAYER</h2>
 
-<h2>Field Definitions:</h2>
-<p>Below is a list of fields added to the NHD 1 to 24k Hydrography layer and their definitions.</p>
-<ul>
 	<li><u>GNIS_ID:</u> The official Geographic Names Information System feature id field from the NHD 1 to 24k file.</li>
 	<li><u>GNIS_Name:</u> The official Geographic Names Information System feature name field from the NHD 1 to 24k file.</li>
 	<li><u>FType:</u> The type of stream based on the NHD designations (3 number code).</li>
 	<li><u>FCode:</u> The code for stream type based on the NHD designations (6 number code).</li>
-	<li><u>CRBType:</u> This field (CRB Trib/CRB Main) denotes whether the watershed has been designated a Tributary watershed or Mainstem watershed.</li>
-	<li><u>EP_Extent:</u> This field (Yes/No) is the extent used to create the network for the Expert Panel. This network has been fully connected to allow the GNAT tools to run and is based on the combined fish extent for Steelhead and Chinook.</li>
-	<li><u>PerNtwrk:</u> This field (Yes/No) is based on perennial streams (FCodes 46006) from the original NHD 1 to 24k network. This network is fully connected to allow the GNAT tools to run. It includes line segments where SO100Add, AddSegs, AddFrame and EP_Extent have a value of <strong>Yes</strong>.</li>
-	<li><u>STHD_IP:</u> This field (Steelhead/null) is populated based on a value of greater than zero in the <u>STHDRATE</u> field from the ICB (Intrinsic Potential) GIS shapefile.</li>
-	<li><u>CHNK_IP:</u> This field (Chinook/null) is populated based on a value of greater than zero in the <u>CHNRATE</u> field from the ICB (Intrinsic Potential) GIS shapefile.</li>
+
+	<li><u>CRBType:</u> (CRB Trib/CRB Main) Identifies whether the watershed has been designated a Tributary watershed or Mainstem watershed.</li>
+	<li><u>EP_Extent:</u> (Yes/No) Extent used to create the network for the Expert Panel. This network has been fully connected to allow the GNAT tools to run and is based on the combined fish extent for Steelhead and Chinook.</li>
+	<li><u>PerNtwrk:</u> (Yes/No) Field is based on perennial streams (FCodes 46006) from the original NHD 1 to 24k network. This network is fully connected to allow the GNAT tools to run. It includes line segments where SO100Add, AddSegs, AddFrame and EP_Extent have a value of <strong>Yes</strong>.</li>
+	<li><u>STHD_IP:</u> (Steelhead/null) Populated based on a value of greater than zero in the <u>STHDRATE</u> field from the ICB (Intrinsic Potential) GIS shapefile.</li>
+	<li><u>CHNK_IP:</u> (Chinook/null) Populated based on a value of greater than zero in the <u>CHNRATE</u> field from the ICB (Intrinsic Potential) GIS shapefile.</li>
 	<li><u>Orig_Con:</u> This field (Yes/No) denotes the original connectivity of the features prior to any editing and is based on an initial run of the Check Network Connectivity tool.</li>
-	<li><u>Braid:</u> This field (Yes/No) denotes braids in the network based on running the GNAT Find Braids in Stream Network tool.</li>
+	<li><u>Braid:</u> (Yes/No) Identifies braids in the network based on running the GNAT Find Braids in Stream Network tool.</li>
 		<ul type='a'>			
 			<li>A value of <strong>Yes</strong> means that the segment is a braid of the main river channel. You can remove braids to facilitate processing via the GNAT tools.</li>
 		</ul>  
-	<li><u>SO100Add:</u> This field (Yes/No) denotes streams which were added because they had a stream order value greater than 1 in the NHD 1 to 100K Version of hydrography beyond the initial perennial network extent from NHD 1 to 24k.</li>
-	<li><u>AddSegs:</u> This field (Yes/No) denotes segments which have been added to produce connectivity in the working subset of the original network based on the following formula and on imagery review.</li>
+	<li><u>SO100Add:</u> (Yes/No) Identifies streams which were added because they had a stream order value greater than 1 in the NHD 1 to 100K Version of hydrography beyond the initial perennial network extent from NHD 1 to 24k.</li>
+	<li><u>AddSegs:</u> (Yes/No) Identifies segments which have been added to produce connectivity in the working subset of the original network based on the following formula and on imagery review.</li>
 		<ul type='a'>
 			<li>These segments will be digitized by user.</li>     
 			<li>The line must be digitized from upstream to downstream.</li>
 		</ul> 
-	<li><u>AddFrame:</u> This field (Yes/No) denotes segments added because they fell under <strong>Target</strong> in the 2014 year of the frames beyond the perennial network from NHD 1 to 24k.</li>
+	<li><u>AddFrame:</u> (Yes/No) Identifies segments added because they fell under <strong>Target</strong> in the 2014 year of the frames beyond the perennial network from NHD 1 to 24k.</li>
 </ul>
 
 <hr>
