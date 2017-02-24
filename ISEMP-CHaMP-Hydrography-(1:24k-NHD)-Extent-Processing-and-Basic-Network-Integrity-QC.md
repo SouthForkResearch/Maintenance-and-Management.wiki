@@ -6,23 +6,22 @@ Updated 2/24/17
 
 <p>Here we document the processing steps to maintain the maximum ISEMP-CHaMP working extent of NHD 1 to 24k version 931v220 or greater hydrography. During this process, fields are added to a copy of the USGS version of 1:24k NHD hydrography and specific network quality assurance checks are made to meet the common input requirements of our network tools.</p>
 
-<h2>FIELDS IN THE PROCESSED HYDROGRAPHY LAYER</h2>
+<h2>Fields in the Processed Hydrography Layer</h2>
 
-<u>GNIS_ID:</u> The official Geographic Names Information System feature id field from the NHD 1 to 24k file.  
+<h3> NHD 1:24k Origin </h3>
+<li><u>GNIS_ID:</u> USGS feature id field from the NHD 1 to 24k file. </li> 
+<li><u>GNIS_Name:</u> USGS feature name field from the NHD 1 to 24k file.  </li>
+<li><u>FType:</u> The type of stream based on the NHD designations (3 number code).</li>
+<li><u>FCode:</u> The code for stream type based on the NHD designations (6 number code).</li>
 
-<u>GNIS_Name:</u> The official Geographic Names Information System feature name field from the NHD 1 to 24k file.
-
-<u>FType:</u> The type of stream based on the NHD designations (3 number code).
-
-<u>FCode:</u> The code for stream type based on the NHD designations (6 number code).
-
-<u>CRBType:</u> (CRB Trib/CRB Main) Identifies whether the watershed has been designated a Tributary watershed or Mainstem watershed.
-<u>EP_Extent:</u> (Yes/No) Extent used to create the network for the Expert Panel. This network has been fully connected to allow the GNAT tools to run and is based on the combined fish extent for Steelhead and Chinook.
-	<li><u>PerNtwrk:</u> (Yes/No) Field is based on perennial streams (FCodes 46006) from the original NHD 1 to 24k network. This network is fully connected to allow the GNAT tools to run. It includes line segments where SO100Add, AddSegs, AddFrame and EP_Extent have a value of <strong>Yes</strong>.</li>
-	<li><u>STHD_IP:</u> (Steelhead/null) Populated based on a value of greater than zero in the <u>STHDRATE</u> field from the ICB (Intrinsic Potential) GIS shapefile.</li>
-	<li><u>CHNK_IP:</u> (Chinook/null) Populated based on a value of greater than zero in the <u>CHNRATE</u> field from the ICB (Intrinsic Potential) GIS shapefile.</li>
-	<li><u>Orig_Con:</u> This field (Yes/No) denotes the original connectivity of the features prior to any editing and is based on an initial run of the Check Network Connectivity tool.</li>
-	<li><u>Braid:</u> (Yes/No) Identifies braids in the network based on running the GNAT Find Braids in Stream Network tool.</li>
+<h3> Added during processing </h3>
+<li><u>CRBType:</u> (CRB Trib/CRB Main) Identifies whether the watershed has been designated a Tributary watershed or Mainstem watershed.</li>
+<li><u>EP_Extent:</u> (Yes/No) Extent used to create the network for the Expert Panel. The EP frame definition is the connected Intrinsic Potential Extent of Steelhead OR Chinook.</li>
+<li><u>PerNtwrk:</u> (Yes/No) Field is based on perennial streams (FCodes 46006) from the original NHD 1 to 24k network. Network is connected and includes additional segments where SO100Add, AddSegs, AddFrame and EP_Extent have a value of <strong>Yes</strong>.</li>
+<li><u>STHD_IP:</u> (Steelhead/null) Populated based on a value of greater than zero in the <u>STHDRATE</u> field from the ICB (Intrinsic Potential) shapefile (Damon Holzer, NOAA-Fisheries).</li>
+<li><u>CHNK_IP:</u> (Chinook/null) Populated based on a value of greater than zero in the <u>CHNRATE</u> field from the ICB (Intrinsic Potential) (Damon Holzer, NOAA-Fisheries.</li>
+<li><u>Orig_Con:</u> (Yes/No) Identifies the original connectivity of the features prior to any editing and is based on an initial run of the Check Network Connectivity tool.</li>
+<li><u>Braid:</u> (Yes/No) Identifies braids in the network (See GNAT processing).</li>
 		<ul type='a'>			
 			<li>A value of <strong>Yes</strong> means that the segment is a braid of the main river channel. You can remove braids to facilitate processing via the GNAT tools.</li>
 		</ul>  
