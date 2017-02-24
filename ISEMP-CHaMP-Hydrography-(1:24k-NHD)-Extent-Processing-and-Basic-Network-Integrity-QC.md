@@ -11,8 +11,11 @@ Updated 2/24/17
 <u>GNIS_ID:</u> The official Geographic Names Information System feature id field from the NHD 1 to 24k file.  
 
 <u>GNIS_Name:</u> The official Geographic Names Information System feature name field from the NHD 1 to 24k file.
+
 <u>FType:</u> The type of stream based on the NHD designations (3 number code).
+
 <u>FCode:</u> The code for stream type based on the NHD designations (6 number code).
+
 <u>CRBType:</u> (CRB Trib/CRB Main) Identifies whether the watershed has been designated a Tributary watershed or Mainstem watershed.
 <u>EP_Extent:</u> (Yes/No) Extent used to create the network for the Expert Panel. This network has been fully connected to allow the GNAT tools to run and is based on the combined fish extent for Steelhead and Chinook.
 	<li><u>PerNtwrk:</u> (Yes/No) Field is based on perennial streams (FCodes 46006) from the original NHD 1 to 24k network. This network is fully connected to allow the GNAT tools to run. It includes line segments where SO100Add, AddSegs, AddFrame and EP_Extent have a value of <strong>Yes</strong>.</li>
