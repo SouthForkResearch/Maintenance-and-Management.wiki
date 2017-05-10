@@ -2,6 +2,8 @@
 
 <p>This tool takes the expected feature classes from a CHaMP Survey Geodatabase and exports them to shapefiles. It also takes all expected rasters and exports them to .tif files. It will only include feature classes and rasters that are produced by the CHaMP Topographic Toolbar.  Items with unrecognizable names or are copies (e.g. "1" or "2" or "3", etc at the end) wil not be exported.</p>
 
+[Download Tool](https://bitbucket.org/KellyWhitehead/champ-survey-data-export-tool/wiki/browse/)
+
 1. Process the data one year at a time.
 2. Copy the year folder to run to a Visit_DataForHarold folder.
 3. In the Windows Start Menu Type: <strong>cmd</strong> to open a command window.
