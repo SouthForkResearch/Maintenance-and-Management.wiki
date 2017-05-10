@@ -9,7 +9,7 @@
 =======
 	<li>Process the data one year at a time.</li>
 	<li>Copy the year folder you wish to run to a Visit_DataForHarold folder.</li>
->>>>>>> 84fe4f71eb80bfc4ecf76cd1a6a38d61c1e0a2e1
+
 	<li>In the Windows Start Menu.
 		<ol type = "i">
 			<li>Type: <strong>cmd</strong> to open a command window.</li>
