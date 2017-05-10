@@ -1,10 +1,10 @@
 <h2>Run CHaMP Data Export Tool (aka Harold)</h2>
 
-<p>This tool takes the expected feature classes from a CHaMP Survey Geodatabase and exports them to shapefiles. It also takes all expected rasters and exports them to tiff files. It will not include any feature classes or rasters which are copies and have a slightly different name than the original data.</p>
+<p>This tool takes the expected feature classes from a CHaMP Survey Geodatabase and exports them to shapefiles. It also takes all expected rasters and exports them to .tif files. It will only include feature classes and rasters that are produced by the CHaMP Topographic Toolbar.  Items with unrecognizable names or are copies (e.g. "1" or "2" or "3", etc at the end) wil not be exported.</p>
 
 <ol type = "1">
-	<li>We recommend that you process the data one year at a time.</li>
-	<li>Copy the year folder you wish to run to a Visit_DataForHarold folder.</li>
+	<li>Export one year at a time.</li>
+	<li>Copy the year folder to export to a Visit_DataForHarold folder.</li>
 	<li>In the Windows Start Menu.
 		<ol type = "i">
 			<li>Type: <strong>cmd</strong> to open a command window.</li>
@@ -20,9 +20,9 @@
 				</ol></li>
 			<li>Hit Enter</li>
 		</ol></li>
-
+	
 	<li>The data will be located in the \year\watershed\site name\Visit_xxxx\Topo\GISLayers\ </li>
-
+	
 	<li>Load data to AWS
 		<ol type = "i">
 			<li>Double Click on the CHaMP_Upload_SurveyExport.bat file.</li>
