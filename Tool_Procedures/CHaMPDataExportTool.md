@@ -12,11 +12,11 @@
 `D:\Tools\CHaMP_Survey_Data_Export_Tool\BatchExport.py D:\CHaMP\Processing\Visit_DataForHarold D:\SurveyDataExportFiles\CHaMP D:\SurveyDataExportFiles\BatchLog.txt D:\VisitRunLists\DET_CHaMP_AL_yyyymmdd.csv`
 
  
-_Tool path:_ python D:\Tools\CHaMP_Survey_Data_Export_Tool\BatchExport.py  
-Input Data folder:  D:\CHaMP\Processing\Visit_Data\  
-Output folder:  D:\SurveyDataExportFiles\CHaMP\  
-Batch Log file path: D:\SurveyDataExportFiles\BatchLog.txt  
-List of Visits to run:  D:\VisitRunLists\DET_CHaMP_AL_yyyymmdd.csv  
+_Tool path:_  D:\Tools\CHaMP_Survey_Data_Export_Tool\BatchExport.py  
+_Input Data folder:_  D:\CHaMP\Processing\Visit_Data\  
+_Output folder:_  D:\SurveyDataExportFiles\CHaMP\  
+_Batch Log file path:_ D:\SurveyDataExportFiles\BatchLog.txt  
+_List of Visits to run:_  D:\VisitRunLists\DET_CHaMP_AL_yyyymmdd.csv  
 			
 5. Hit Enter
 	
