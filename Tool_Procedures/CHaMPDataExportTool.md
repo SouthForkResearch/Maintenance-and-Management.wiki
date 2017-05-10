@@ -3,7 +3,7 @@
 <p>This tool takes the expected feature classes from a CHaMP Survey Geodatabase and exports them to shapefiles. It also takes all expected rasters and exports them to tiff files. It will not include any feature classes or rasters which are copies and have a slightly different name than the original data.</p>
 
 <ol type = "1">
-	<li>We recommend that you process the data one year at a time.</li>
+	<li>Process the data one year at a time.</li>
 	<li>Copy the year folder you wish to run to a Visit_DataForHarold folder.</li>
 	<li>In the Windows Start Menu.
 		<ol type = "i">
