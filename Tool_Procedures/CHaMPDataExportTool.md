@@ -9,7 +9,7 @@
 
 (<strong>Example:</strong> python D:\Tools\CHaMP_Survey_Data_Export_Tool\BatchExport.py D:\CHaMP\Processing\Visit_DataForHarold D:\SurveyDataExportFiles\CHaMP D:\SurveyDataExportFiles\BatchLog.txt D:\VisitRunLists\DET_CHaMP_AL_yyyymmdd.csv)</li>
 
-Parts of tool path (example):
+Parts of tool path (example):  
 Tool path: python D:\Tools\CHaMP_Survey_Data_Export_Tool\BatchExport.py
 Input Data folder:  D:\CHaMP\Processing\Visit_Data\
 Output folder:  D:\SurveyDataExportFiles\CHaMP\
