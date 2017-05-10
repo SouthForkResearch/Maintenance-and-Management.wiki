@@ -3,10 +3,7 @@
 <p>This tool takes the expected feature classes from a CHaMP Survey Geodatabase and exports them to shapefiles. It also takes all expected rasters and exports them to .tif files. It will only include feature classes and rasters that are produced by the CHaMP Topographic Toolbar.  Items with unrecognizable names or are copies (e.g. "1" or "2" or "3", etc at the end) wil not be exported.</p>
 
 <ol type = "1">
-<<<<<<< HEAD
-	<li>Export one year at a time.</li>
-	<li>Copy the year folder to export to a Visit_DataForHarold folder.</li>
-=======
+
 	<li>Process the data one year at a time.</li>
 	<li>Copy the year folder you wish to run to a Visit_DataForHarold folder.</li>
 
