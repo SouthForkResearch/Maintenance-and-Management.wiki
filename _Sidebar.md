@@ -2,7 +2,7 @@
 
 CHaMP Visit GDBs
 * CHaMP Repair Process
-  * [2017 Toolbar](https://github.com/SouthForkResearch/Maintenance-and-Management/wiki/CHaMP-Repair-Process---2017-Toolbar)
+  * [2017 Toolbar](https://github.com/SouthForkResearch/Maintenance-and-Management/wiki/CHaMP-Repair-Process-2017-Toolbar)
   * [2011 survey](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMP_Repair_Process_2011_Visits)
   * [2012 survey](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMP_Repair_Process_2012_Visits)
   * [2013 survey](https://github.com/SouthForkResearch/SFR_Internal/wiki/CHaMP_Repair_Process_2013_Visits)
