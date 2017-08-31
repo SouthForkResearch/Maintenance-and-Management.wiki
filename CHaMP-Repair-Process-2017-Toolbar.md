@@ -96,6 +96,52 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h3>Repairing Surveys 2011-present</h3></h3>
 
+<h4>Recreate the DEM</h4>
+
+<p>Recreate the DEM if one of the following is true:</p>
+<ul>
+	<li>One or more bankfull or top of bank points do not exist on the DEM raster. This is a <strong>Warning</strong> only and may not be fully corrected by re-running the tool. If this message does not disappear once the DEM has been recreated, then move on.</li>
+	<li>One or more edge of water points do not reside on the DEM data extent. This is an <strong>Error</strong> and must be corrected.</li>
+</u>
+
+<p>Recreating the DEM</p>
+<u>
+        <li>Run "Convert Topo TIN to DEM" and then "Detrend DEM" in the Workflow Manager.</li>
+        <li>If you receive a green check mark next to these tools in the Workflow Manager, re-open the <strong>Validate Data</strong> window and verify whether the edge of water points error has disappeared. If it has not, move on to "Resolving Edge of Water Points Error" below.</li>
+        <li>If you see a red 'x' next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
+        <u> 
+                  <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder. Instead of recreating the DEM, move on the section "Resolving Edge of Water Points Error" below. </li>
+                  <li>Recreate the DEM manually:</li>
+                  <u>
+                            <li>Close the document and reopen. Keep the CHaMP Topo Toolbar closed.</li>
+	                    <li>Go into the TopoData > TIN0001 folder and save the original DEM as “DEM_Orig”</li>
+                            <li>Open the TIN to Raster tool inside 3D Analyst Tools > Conversion > From TIN </li>
+                            <li>Use the “tin” file inside the TIN0001 folder. Set the output as “DEM”.</li>
+                            <li>Set Sampling Distance as “CELLSIZE 0.1”</li>
+                            <li>Open the Environmental Settings</li>
+                            <li>Under Processing Extent, use the file selection to select the “tin” from the TIN0001 folder.</li>
+                            <li>Round down the left and bottom number to the nearest whole meter. Round up the top and right. Buffer the DEM by 10m by adding 10 to each of these numbers.</li>
+                            <li>Run the tool and then reopen the survey xml in the Toolbar.</li>
+                 </u>
+        </u>
+        <li>If the newly created DEM or Detrended DEM does not align with the rest of the data, stop repair immediately and contact CHaMP GIS Support staff. This is rare, however, it occasionally happens.</li>
+</u>
+
+<p>Resolving Edge of Water Points Error</p>        
+<u>
+        <li>If this message does not disappear once the DEM has been recreated, or you were not able to recreate the DEM, open the <strong>Survey Project layer Manager</strong> and select the DEM, Detrended DEM, Edge of Water Points, and Breaklines. Update the Table of Contents.
+There are two options for repair:</li>
+        <u>
+                 <li>If the offending point(s) is <strong>less than 20 cm</strong> from the DEM, move it onto the DEM. You will also need to move any Breaklines that are snapped to the point and re-snap. If you have moved any Breakline vertices, run the "Update Z Values for Breakline Vertices" tool when you are finished editing the Edge of Water Points.</li></li>
+		<li>If the offending point(s) is <strong>more than 20 cm</strong> from the DEM, copy it to a new feature class called EdgeofWater_Points_remove inside the SurveyData folder. Move on and complete all other repairs. Just before Publishing the Final Geodatabase, delete the points from the original EdgeofWater_points feature class.</li>
+       </ul>
+</ul>	
+
+<p>Affected Layers</p>
+<u>
+        <li>If you recreated the DEM, you must recreate the Detrended DEM and the Stream Surface Rasters ("Create Stream Surface TIN, DEM, and Water Depth").</li>
+</u>
+
 <h4>Control_Points Feature Class Updates (2011 Surveys only)</h4>
 <p><strong>When to make this repair:</strong> If your survey is from 2011</p>
 	           
@@ -110,47 +156,6 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 			<li><u>Backsight</u> for Code <strong>bs</strong></li>
 		</ul>
 </ul>
-
-<h3>Repairs based on Errors in the Validate Data window or Missing feature classes or rasters</h3>
-
-<h4>Stream Features</h4>
-<ul>
-	<li>If Stream_Features feature class is not present, add from a newer visit for the same site and remove any records.</li>
-	<li>If Stream_Features feature class is present.</li>
-		<ul>
-			<li>Open Attribute Table.</li>
-			<li>Check table for the following fields and ADD if they are not present:</li>
-				<ul>
-					<li>VDE (dbl)</li>
-					<li>HDE (dbl)</li>
-					<li>POINT_QUALITY  (dbl)</li>
-					<li>STATION (Text, Default)</li>
-					<li>Description (Text, 10)</li>
-				</ul>
-		</ul>
-	<li>Check that the Stream_Features feature class is Z enabled.</li>
-		<ul>
-			<li>Add Stream_Features to the Control Panel</li>
-			<li>Right Click the feature class and select <strong>Properties</strong>.</li>
-			<li>On the <strong>Source</strong> tab, the Coordinates have Z Values: should be <strong>Yes</strong></li>
-			<li>If this is not the case, Use the Copy Features tool under the Data Management Tools, Features Toolbox to create a new feature class.</li>
-				<ul>
-					<li>Input Features: Stream_Features</li>
-					<li>Output Feature Class: Stream_Features_new</li>
-					<li>Environments: Z Values</li>
-					<li>Output has Z Values: Enabled</li>
-					<li>Click OK</li>
-				</ul>
-			<li>Rename Stream_Features to Stream_Features_orig.</li>
-			<li>Rename Stream_Features_new to Stream_Features.</li>
-		</ul>
-</ul>
-	
-<hr>
-
-<h3>Validate Data</h3>
-
-<p>Once the above repairs are completed, Run the Validate Data tool and repair based on the messages.</p>
 
 <h4>WaterExtent/Bankfull Updates</h4>
 <ul>
@@ -223,31 +228,6 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <hr>
 
-<h3>Repairs based on Errors in the Validate Data window or Missing feature classes or rasters</h3>
-
-<p>Please note, you should be continuously running the Validate Data tool to check for new errors or warnings which need to be addressed.</p>
-
-<h4>DEM and Detrended DEM</h4>
-<ul>
-	<li>Recreate the DEM if one of the following is true.</li>
-		<ul>
-			<li>One or more bankfull or top of bank points do not exist on the DEM raster. This is a Warning only and may not be fully corrected by re-running the tool. If this message does not disappear once the DEM has been recreated, then move on.</li>
-			<li>One or more EdgeOfWater_Points which do not reside on the DEM data extent. This is an Error and must be corrected.</li>
-				<ul>
-					<li>If this message does not disappear once the DEM has been recreated you have 2 options.</li>
-					<li>If the offending point(s) is less than 20 cm from the DEM, move it onto the DEM. You will also need to move any corresponding Breaklines.</li>
-					<li>If the offending point(s) is more than 20 cm from the DEM, copy it to a new feature class called EdgeofWater_Points_remove. Then delete the points from the original EdgeofWater_points feature class after you have finished all of the other repairs.</li>
-					<li>If you have moved any Breakline vertices, Run the Update Z Values for Breakline Vertices tool.</li>
-				</ul
-			<li>There is an DEM raster error in the Validate Data window.</li>
-				<ul>
-					<li>The raster is required to be divisible with corner coordinates on whole meters and is not. (Note, this sometimes occurs when you recreate the DEM, if that is the case, re-run the tool again and it should clear up.)</li>
-					<li>The raster is not orthogonal.</li>
-				</ul>
-		</ul>
-	<li>If you recreated the DEM, you must recreate the Detrended DEM and the Stream Surface rasters.</li>
-	<li>If the newly created DEM or Detrended DEM does not align with the rest of the data, stop repair immediately and contact CHaMP GIS Support staff. This is rare, however, it occassionally happens.</li>
-</ul>
 
 <h4>Thalweg</h4>
 <ul>
