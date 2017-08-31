@@ -14,7 +14,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <ul>
         <li>Obtain and install the latest CHaMP Processing Toolbar from:</li>
                 <ul>
-		[champtools.northarrowresearch.com](http://champtools.northarrowresearch.com/)
+		http://champtools.northarrowresearch.com
                 </ul>
         <li>Uninstall any previous versions of the CHaMP Topo Processing Tools before installing a new version of the toolbar. This is done from the ArcMap Customize menu and choosing Add-In Manager (Customize menu). Make sure that you close all ESRI products, including ArcMap, before installing the new version.
         <li>The Add-In Manager is where you will select the CHaMP toolbar as an add-in (upload from file).
