@@ -12,7 +12,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>CHaMP Topo Processing Toolbar</h4>
 <ul>
-        <li>Obtain and install the latest CHaMP Processing Toolbar from:</li>
+        <li>Obtain and install the latest CHaMP Topo Processing Toolbar from:</li>
         <ul>
                         <li>http://champtools.northarrowresearch.com/</li>
         </ul>
@@ -42,7 +42,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 		</ul>
 </ul>
 
-<h4>Survey Data</h4>
+<h4>Topo Survey Data</h4>
 <ul>
 	<li>Login to www.champmonitoring.org.</li>
 	<li>Choose the watershed where your visit occurs from the Watershed dropdown menu.</li>
@@ -53,13 +53,20 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 	<li>In the dialog box that opens, use the drop down menu; Select <strong>Topographic Data</strong>.</li>
 	<li>Click on the <Strong>Blue Box with the White Arrow</strong> on the right side of the dialog box for the following:</li>
 		<ul>
-			<li>TopoData.zip</li>
+			<li>Topo.zip</li>
 		</ul>
-	<li>Another dialog box will open, Save each file. They will go to your Downloads folder.</li>
-        <li>From your <strong>Downloads</strong> folder, move the TopoData.zip folder you downloaded from champmonitoring.org into the Visit ID folder for your visit and unzip.</li>
+	<li>This folder will go to your Downloads folder.</li>
+        <li>From your <strong>Downloads</strong> folder, move the TopoData.zip folder into the Visit ID folder for your visit and unzip.</li>
 </ul>
 
-			
+<h4>Open the Survey in Workflow Manager</h4>
+<ul>
+	<li>Open ArcGIS and select the Workflow Manager icon from the Toolbar, which will dock the Workflow Manager into your ArcMap document.</li>
+        <li>Click "Open Existing" at the top of the Workflow Manager.</li>
+	<li>Navigate to the TopoData folder for your visit and select the <strong>project.rs.xml</strong> file inside.</li>	
+        <li>This will load the survey into the Manager and you are ready to start repairing!</li>
+</ul>
+
 <hr>
 
 <h3>Open the Survey in Workflow Manager</h3>	
