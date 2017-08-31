@@ -94,7 +94,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <hr>
 
-<h3>Repairing Surveys 2011-present</h3></h3>
+<h3>Repairing Surveys 2011-present with the 2017 Toolbar</h3></h3>
 
 <h3>Recreate the DEM</h3>
 
