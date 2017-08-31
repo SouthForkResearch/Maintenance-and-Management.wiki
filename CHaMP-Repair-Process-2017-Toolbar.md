@@ -98,14 +98,18 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Control_Points Feature Class Updates (2011 Surveys only)</h4>
 <ul>
-	<li>All surveys from 2011 require this repair.</li>
+	<li><strong>When to make this repair:</strong></li>
+                <ul>
+			<li>If your survey is from 2011</li>
+		</ul>                
+        <li>Use Add Data > TopoData > SurveyData > Control_Points.shp</li>
         <li>Open Attribute Table.</li>
 	<li>Add field: <strong>Type</strong> (Text, 10).</li>
 	<li>Populate field with one of the following values.</li>
 		<ul>
-			<li><u>Control</u> for code <strong>cp</strong></li>
-			<li><u>Benchmark</u> for code <strong>bm</strong></li>
-			<li><u>Backsight</u> for code <strong>bs</strong></li>
+			<li><u>Control</u> for Code <strong>cp</strong></li>
+			<li><u>Benchmark</u> for Code <strong>bm</strong></li>
+			<li><u>Backsight</u> for Code <strong>bs</strong></li>
 		</ul>
 </ul>
 
