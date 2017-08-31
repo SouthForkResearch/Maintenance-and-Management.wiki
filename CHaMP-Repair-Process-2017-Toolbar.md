@@ -107,10 +107,10 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <p>Recreating the DEM</p>
 <ul>
         <li>Run "Convert Topo TIN to DEM" and then "Detrend DEM" in the Workflow Manager.</li>
-        <li>If you receive a green check mark next to these tools in the Workflow Manager, re-open the <strong>Validate Data</strong> window and verify whether the edge of water points error has disappeared. If it has not, move on to "Resolving Edge of Water Points Error" below.</li>
-        <li>If you see a red 'x' next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
+        <li>If you receive a <strong>green check mark</strong> next to these tools in the Workflow Manager, re-open the Validate Data window and verify whether the edge of water points error has disappeared. If it has not, move on to "<u>Resolving Edge of Water Points Error</u>" below.</li>
+        <li>If you see a <strong>red 'x'</strong> next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
         <ul> 
-                  <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder. Instead of recreating the DEM, move on the section "Resolving Edge of Water Points Error" below. </li>
+                  <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder. Instead of recreating the DEM, skip to the section "<u>Resolving Edge of Water Points Error</u>" below. </li>
                   <li>Recreate the DEM manually:</li>
                   <ul>
                             <li>Close the document and reopen. Keep the CHaMP Topo Toolbar closed.</li>
