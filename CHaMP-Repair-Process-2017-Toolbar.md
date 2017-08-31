@@ -6,7 +6,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h3>Introduction</h3>
 
-<p>As the CHaMP project grows, updates to the data requirements necessitate changes to the tools. Previous surveys need to be brought up to current standards in order to facilitate metrics generation and continued use. The repairs listed below will bring the CHaMP survey up to the standards of the 2017 CHaMP toolbar version 7.0.20.0 and RBT Engine version 5.0.18.0. The repair process below is ordered to facilitate ease and lessen the chance of encountering errors. Please make sure you have the latest version of the CHaMP toolbar. Also, you should create a ReadME Text document listing the repairs you performed for each survey. Please note that these instructions assume a familiarity with ArcGIS and its included Toolboxes.</p>
+<p>As the CHaMP project grows, updates to the data requirements necessitate changes to the tools. Previous surveys need to be brought up to current standards in order to facilitate metrics generation and continued use. The repairs listed below will bring the CHaMP survey up to the standards of the 2017 CHaMP toolbar version 7.0.20.0 and Topo Metric Engine version 5.0.18.0. The repair process below is ordered to facilitate ease and lessen the chance of encountering errors. Please make sure you have the latest version of the CHaMP toolbar. Also, you should create a ReadME Text document listing the repairs you performed for each survey. Please note that these instructions assume a familiarity with ArcGIS and its included Toolboxes.</p>
 
 <h3>Getting CHaMP Data to Repair</h3>
 
@@ -69,11 +69,32 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <hr>
 
-<h3>Survey Repair Process</h3></h3>	
+<h3>Notes on Repairing Surveys</h3></h3>
 
-<p>Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking <strong>"Validate Data"</strong> under Finalize in the Workflow Manager. You can open and refresh this window as you repair to check whether the issue has been repaired or whether a fix has generated a new issue.</p>
+<h4>Validate Data</h4>	
+
+<p>Validate Data is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking <strong>"Validate Data"</strong> under Finalize in the Workflow Manager. The window will also display the suggested resolution. Refresh this window as you repair by clicking the green "Recycle" symbol to check whether the issue has been repaired or whether a fix has generated a new issue.</p>
+
+<h4>Add Data vs. Survey Project Layer Manager</h4>
+<ul>
+        <li>There are two ways to open data:</li>
+        <ul>
+                 <li>Add Data</li>
+                 <li>Survey Project Layer Manager</li>
+        </ul>
+        <li>When running processes through the Workflow Manager, the Toolbar automatically updates the visible layers in the Table of Contents (ToC) using the Survey Project Layer Manager. This adds the data to the map as a layer package with useful symbolization, which you will want as a helpful visualization when repairing most features.</li>
+        <li>Add Data simply adds the shapefile as a standard point, line, or polygon feature to the ToC. This should be used when you only need to do a simple repair, such as adding an attribute field.</li>
+        <li>To select what layers you see using the Survey Project Layer Manager, open this tool and check the box next to the relevant layer.</li>
+        <li>The tool will usually save these settings as you continue using the Workflow Manager to run processes, so if there are layers that continue to be added to the ToC when you no longer wish to view them, go back into the Survey Project Layer Manager, select "Unselect all layers in the tree below." and hit "Update Table of Contents" to clear out everything from the ToC.</li>
+</ul>
+
+<h4>Order of Repair and Dependencies</h4>	
 
 <p>The following is the suggested order for repair. Generally, you should follow the order of operations outlined in the Workflow Manager. However, some fixes may affect other files in the data and require recreation or editing of related features. This document will attempt to provide an outline of which features are dependent on or affected by other features.</p>
+
+<hr>
+
+<h3>Repairing Surveys 2011-present</h3></h3>
 
 <h4>Control_Points Feature Class Updates (2011 Surveys only)</h4>
 <ul>
