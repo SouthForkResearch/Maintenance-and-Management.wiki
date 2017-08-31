@@ -97,11 +97,9 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <h3>Repairing Surveys 2011-present</h3></h3>
 
 <h4>Control_Points Feature Class Updates (2011 Surveys only)</h4>
-<ul>
-	<li><strong>When to make this repair:</strong></li>
-                <ul>
-			<li>If your survey is from 2011</li>
-		</ul>                
+<p><strong>When to make this repair:</strong> If your survey is from 2011</p>
+	           
+<ul>       
         <li>Use Add Data > TopoData > SurveyData > Control_Points.shp</li>
         <li>Open Attribute Table.</li>
 	<li>Add field: <strong>Type</strong> (Text, 10).</li>
