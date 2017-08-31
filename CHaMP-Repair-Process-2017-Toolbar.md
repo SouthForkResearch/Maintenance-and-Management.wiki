@@ -96,7 +96,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h3>Repairing Surveys 2011-present</h3></h3>
 
-<h4>Recreate the DEM</h4>
+<h3>Recreate the DEM</h3>
 
 <p><strong>Recreate the DEM if one of the following is true:</strong></p>
 <ul>
@@ -142,7 +142,7 @@ There are two options for repair:</li>
         <li>If you recreated the DEM, you must recreate the Detrended DEM and the Stream Surface Rasters ("Create Stream Surface TIN, DEM, and Water Depth").</li>
 </ul>
 
-<h4>Control_Points Feature Class Updates (2011 Surveys only)</h4>
+<h3>Control_Points Feature Class Updates (2011 Surveys only)</h3>
 <p><strong>When to make this repair:</strong> If your survey is from 2011</p>
 	           
 <ul>       
