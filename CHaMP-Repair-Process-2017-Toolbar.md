@@ -102,17 +102,17 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <ul>
 	<li>One or more bankfull or top of bank points do not exist on the DEM raster. This is a <strong>Warning</strong> only and may not be fully corrected by re-running the tool. If this message does not disappear once the DEM has been recreated, then move on.</li>
 	<li>One or more edge of water points do not reside on the DEM data extent. This is an <strong>Error</strong> and must be corrected.</li>
-</u>
+</ul>
 
 <p>Recreating the DEM</p>
-<u>
+<ul>
         <li>Run "Convert Topo TIN to DEM" and then "Detrend DEM" in the Workflow Manager.</li>
         <li>If you receive a green check mark next to these tools in the Workflow Manager, re-open the <strong>Validate Data</strong> window and verify whether the edge of water points error has disappeared. If it has not, move on to "Resolving Edge of Water Points Error" below.</li>
         <li>If you see a red 'x' next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
-        <u> 
+        <ul> 
                   <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder. Instead of recreating the DEM, move on the section "Resolving Edge of Water Points Error" below. </li>
                   <li>Recreate the DEM manually:</li>
-                  <u>
+                  <ul>
                             <li>Close the document and reopen. Keep the CHaMP Topo Toolbar closed.</li>
 	                    <li>Go into the TopoData > TIN0001 folder and save the original DEM as “DEM_Orig”</li>
                             <li>Open the TIN to Raster tool inside 3D Analyst Tools > Conversion > From TIN </li>
@@ -122,25 +122,25 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
                             <li>Under Processing Extent, use the file selection to select the “tin” from the TIN0001 folder.</li>
                             <li>Round down the left and bottom number to the nearest whole meter. Round up the top and right. Buffer the DEM by 10m by adding 10 to each of these numbers.</li>
                             <li>Run the tool and then reopen the survey xml in the Toolbar.</li>
-                 </u>
-        </u>
+                 </ul>
+        </ul>
         <li>If the newly created DEM or Detrended DEM does not align with the rest of the data, stop repair immediately and contact CHaMP GIS Support staff. This is rare, however, it occasionally happens.</li>
-</u>
+</ul>
 
 <p>Resolving Edge of Water Points Error</p>        
-<u>
+<ul>
         <li>If this message does not disappear once the DEM has been recreated, or you were not able to recreate the DEM, open the <strong>Survey Project layer Manager</strong> and select the DEM, Detrended DEM, Edge of Water Points, and Breaklines. Update the Table of Contents.
 There are two options for repair:</li>
-        <u>
+        <ul>
                  <li>If the offending point(s) is <strong>less than 20 cm</strong> from the DEM, move it onto the DEM. You will also need to move any Breaklines that are snapped to the point and re-snap. If you have moved any Breakline vertices, run the "Update Z Values for Breakline Vertices" tool when you are finished editing the Edge of Water Points.</li></li>
 		<li>If the offending point(s) is <strong>more than 20 cm</strong> from the DEM, copy it to a new feature class called EdgeofWater_Points_remove inside the SurveyData folder. Move on and complete all other repairs. Just before Publishing the Final Geodatabase, delete the points from the original EdgeofWater_points feature class.</li>
        </ul>
 </ul>	
 
 <p>Affected Layers</p>
-<u>
+<ul>
         <li>If you recreated the DEM, you must recreate the Detrended DEM and the Stream Surface Rasters ("Create Stream Surface TIN, DEM, and Water Depth").</li>
-</u>
+</ul>
 
 <h4>Control_Points Feature Class Updates (2011 Surveys only)</h4>
 <p><strong>When to make this repair:</strong> If your survey is from 2011</p>
