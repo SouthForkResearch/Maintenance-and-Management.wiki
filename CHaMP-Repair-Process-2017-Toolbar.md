@@ -73,7 +73,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <p>Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking <strong>"Validate Data"</strong> under Finalize in the Workflow Manager. You can open and refresh this window as you repair to check whether the issue has been repaired or whether a fix has generated a new issue.</p>
 
-<p>The following is the suggested order for repair. Generally, you should follow the order of operations outlined in the Workflow Manager. Some fixes may affect other files in the data and require recreation or editing of earlier features. This document will attempt to provide an outline of which features are dependent on/affected another feature(s).</p>
+<p>The following is the suggested order for repair. Generally, you should follow the order of operations outlined in the Workflow Manager. However, some fixes may affect other files in the data and require recreation or editing of related features. This document will attempt to provide an outline of which features are dependent on or affected by other features.</p>
 
 <h4>Control_Points Feature Class Updates (2011 Surveys only)</h4>
 <ul>
