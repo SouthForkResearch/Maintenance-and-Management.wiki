@@ -42,18 +42,18 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 		</ul>
 </ul>
 
-<h4>Topo Survey Data</h4>
+<h4>Obtain Topo Survey Data</h4>
 <ul>
 	<li>Login to www.champmonitoring.org.</li>
-	<li>Choose the watershed where your visit occurs from the Watershed dropdown menu.</li>
-        <li>Choose the year your visit occurs from the Year dropdown menu on the right.</li>
+	<li>Choose the watershed where your visit occurs from the <strong>Watershed</strong> dropdown menu.</li>
+        <li>Choose the year your visit occurs from the <strong>Year</strong> dropdown menu on the right.</li>
 	<li>Once the page has fully loaded, Click on the <strong>Field Support</strong> tab, then the <strong>Data Check In</strong> tab.</li>
 	<li>Type the Visit ID number in the <strong>Visit ID</strong> field and hit Enter.</li>
 	<li>On the left side of the record you will see a <strong>Blue Cloud with a Down Arrow</strong>. Double Click on the cloud.</li>
 	<li>In the dialog box that opens, use the drop down menu; Select <strong>Topographic Data</strong>.</li>
 	<li>Click on the <Strong>Blue Box with the White Arrow</strong> on the right side of the dialog box for the following:</li>
 		<ul>
-			<li>Topo.zip</li>
+			<li><u>Topo.zip</u>/li>
 		</ul>
 	<li>This folder will go to your Downloads folder.</li>
         <li>From your <strong>Downloads</strong> folder, move the TopoData.zip folder into the Visit ID folder for your visit and unzip.</li>
@@ -79,13 +79,13 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <ul>
         <li>There are two ways to open data:</li>
         <ul>
-                 <li>Add Data</li>
-                 <li>Survey Project Layer Manager</li>
+                 <li><strong>Add Data</strong></li>
+                 <li><strong>Survey Project Layer Manager</strong></li>
         </ul>
-        <li>When running processes through the Workflow Manager, the Toolbar automatically updates the visible layers in the Table of Contents (ToC) using the Survey Project Layer Manager. This adds the data to the map as a layer package with useful symbolization, which you will want as a helpful visualization when repairing most features.</li>
-        <li>Add Data simply adds the shapefile as a standard point, line, or polygon feature to the ToC. This should be used when you only need to do a simple repair, such as adding an attribute field.</li>
-        <li>To select what layers you see using the Survey Project Layer Manager, open this tool and check the box next to the relevant layer.</li>
-        <li>The tool will usually save these settings as you continue using the Workflow Manager to run processes, so if there are layers that continue to be added to the ToC when you no longer wish to view them, go back into the Survey Project Layer Manager, select "Unselect all layers in the tree below." and hit "Update Table of Contents" to clear out everything from the ToC.</li>
+        <li>When running processes through the <strong>Workflow Manager</strong>, the Toolbar automatically updates the visible layers in the Table of Contents (ToC) using the <strong>Survey Project Layer Manager</strong>. This adds the data to the map as a layer package with useful symbolization, which you will want as a helpful visualization when repairing most features.</li>
+        <li><strong>Add Data</strong> simply adds the shapefile as a standard point, line, or polygon feature to the ToC. This should be used when you only need to do a simple repair, such as adding an attribute field.</li>
+        <li>To select what layers you see using the <strong>Survey Project Layer Manager</strong>, open this tool and check the box next to the relevant layer.</li>
+        <li>The tool will usually save these settings as you continue using the <strong>Workflow Manager</strong> to run processes, so if there are layers that continue to be added to the ToC when you no longer wish to view them, go back into the <strong>Survey Project Layer Manager</strong>, select "Unselect all layers in the tree below." and hit "Update Table of Contents" to clear out everything from the ToC.</li>
 </ul>
 
 <h4>Order of Repair and Dependencies</h4>	
