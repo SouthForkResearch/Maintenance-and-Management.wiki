@@ -53,10 +53,10 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 	<li>In the dialog box that opens, use the drop down menu; Select <strong>Topographic Data</strong>.</li>
 	<li>Click on the <Strong>Blue Box with the White Arrow</strong> on the right side of the dialog box for the following:</li>
 		<ul>
-			<li><u>Topo.zip</u>/li>
+			<li><u>Topo.zip</u></li>
 		</ul>
 	<li>This folder will go to your Downloads folder.</li>
-        <li>From your <strong>Downloads</strong> folder, move the TopoData.zip folder into the Visit ID folder for your visit and unzip.</li>
+        <li>From your <strong>Downloads</strong> folder, move the Topo.zip folder into the Visit ID folder for your visit and unzip.</li>
 </ul>
 
 <h4>Open the Survey in Workflow Manager</h4>
@@ -73,7 +73,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Validate Data</h4>	
 
-<p>Validate Data is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking <strong>"Validate Data"</strong> under Finalize in the Workflow Manager. The window will also display the suggested resolution. Refresh this window as you repair by clicking the green "Recycle" symbol to check whether the issue has been repaired or whether a fix has generated a new issue.</p>
+<p><strong>Validate Data</strong> is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking "Validate Data" under Finalize in the Workflow Manager. The window will also display the suggested resolution. Refresh this window as you repair by clicking the green "Recycle" symbol to check whether the issue has been repaired or whether a fix has generated a new issue.</p>
 
 <h4>Add Data vs. Survey Project Layer Manager</h4>
 <ul>
@@ -107,8 +107,8 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <p><strong>Recreating the DEM</strong></p>
 <ul>
         <li>Run "Convert Topo TIN to DEM" and then "Detrend DEM" in the Workflow Manager.</li>
-        <li>If you receive a <strong>green check mark</strong> next to these tools in the Workflow Manager, re-open the Validate Data window and verify whether the edge of water points error has disappeared. If it has not, move on to "<u>Resolving Edge of Water Points Error</u>" below.</li>
-        <li>If you see a <strong>red 'x'</strong> next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
+        <li><strong>If you receive a green check mark</strong> next to these tools in the Workflow Manager, re-open the Validate Data window and verify whether the edge of water points error has disappeared. If it has not, move on to "<u>Resolving Edge of Water Points Error</u>" below.</li>
+        <li><strong>If you see a red 'x'</strong> next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
         <ul> 
                   <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder. Reload the survey using the Workflow Manager. Instead of recreating the DEM, skip to the section "<u>Resolving Edge of Water Points Error</u>" below. </li>
                   <li>Recreate the DEM manually:</li>
@@ -132,14 +132,18 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
         <li>If this message does not disappear once the DEM has been recreated, or you were not able to recreate the DEM, open the <strong>Survey Project layer Manager</strong> and select the DEM, Detrended DEM, Edge of Water Points, and Breaklines. Update the Table of Contents.
 There are two options for repair:</li>
         <ul>
-                 <li>If the offending point(s) is <strong>less than 20 cm</strong> from the DEM, move it onto the DEM. You will also need to move any Breaklines that are snapped to the point and re-snap. If you have moved any Breakline vertices, run the "Update Z Values for Breakline Vertices" tool when you are finished editing the Edge of Water Points.</li></li>
-		<li>If the offending point(s) is <strong>more than 20 cm</strong> from the DEM, copy it to a new feature class called EdgeofWater_Points_remove inside the SurveyData folder. Move on and complete all other repairs. Just before Publishing the Final Geodatabase, delete the points from the original EdgeofWater_points feature class.</li>
+                 <li><strong>If the offending point(s) is less than 20 cm</strong> from the DEM, move it onto the DEM. You will also need to move any Breaklines that are snapped to the point and re-snap. If you have moved any Breakline vertices, run the "Update Z Values for Breakline Vertices" tool when you are finished editing the Edge of Water Points.</li></li>
+		<li><strong>If the offending point(s) is more than 20 cm</strong> from the DEM, copy it to a new feature class called EdgeofWater_Points_remove inside the SurveyData folder. Move on and complete all other repairs. Just before Publishing the Final Geodatabase, delete the points from the original EdgeofWater_points feature class.</li>
        </ul>
 </ul>	
 
 <p><strong>Affected Layers</strong></p>
 <ul>
-        <li>If you recreated the DEM, you must recreate the Detrended DEM and the Stream Surface Rasters ("Create Stream Surface TIN, DEM, and Water Depth").</li>
+        <li>If you recreated the DEM, you must recreate:
+        <ul>
+                <li>The Detrended DEM</li>
+                <li>The Stream Surface Rasters (Stream Surface TIN, DEM, and Water Depth)</li>
+        </ul>
 </ul>
 
 <h3>Control_Points Feature Class Updates (2011 Surveys only)</h3>
