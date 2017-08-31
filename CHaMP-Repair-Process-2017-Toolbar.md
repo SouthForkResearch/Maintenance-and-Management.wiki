@@ -8,7 +8,16 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <p>As the CHaMP project grows, updates to the data requirements necessitate changes to the tools. Previous surveys need to be brought up to current standards in order to facilitate metrics generation and continued use. The repairs listed below will bring the CHaMP survey up to the standards of the 2017 CHaMP toolbar version 7.0.20.0 and RBT Engine version 5.0.18.0. The repair process below is ordered to facilitate ease and lessen the chance of encountering errors. Please make sure you have the latest version of the CHaMP toolbar. Also, you should create a ReadME Text document listing the repairs you performed for each survey. Please note that these instructions assume a familiarity with ArcGIS and its included Toolboxes.</p>
 
-<h3>Getting CHaMP data to Repair</h3>
+<h3>Getting CHaMP Data to Repair</h3>
+
+<h4>CHaMP Topo Processing Toolbar</h4>
+<ul>
+        <li>Obtain and install the latest CHaMP Processing Toolbar from:</li>
+                <ul>
+			<li>[http://champtools.northarrowresearch.com/](http://champtools.northarrowresearch.com/)</li>
+                </ul>
+        <li>Uninstall any previous versions of the CHaMP Topo Processing Tools before installing a new version of the toolbar. This is done from the ArcMap Customize menu and choosing Add-In Manager (Customize menu). Make sure that you close all ESRI products, including ArcMap, before installing the new version.
+        <li>The Add-In Manager is where you will select the CHaMP toolbar as an add-in (upload from file).
 
 <h4>Create Folder Structure</h4>
 <ul>
@@ -22,24 +31,22 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 		</ul>
 	<li>Click OK to return to the main dialog box.</li>
 	<li>Type the Visit ID number in the <strong>Visit ID</strong> box and hit Enter.</li>
-	<li>Right Click on the selected visit and Choose the menu option, <strong>Generate Channel Unit CSV file</strong>.</li>
+	<li>Right Click on the selected visit and Choose the menu option, <strong>Browse Monitoring Data Folder</strong>.</li>
 	<li>The file will be created in <strong>MonitoringData</strong> folder in the following folder structure:</li>
 		<ul>
 			<li>Year</li>
 			<li>Watershed</li>
 			<li>Site ID</li>
-			<li>Visit_xxxx</li>
-			<li>Topo</li>
+			<li>Visit_xxxx</li>			
 		</ul>
-	<li>In your <strong>Downloads</strong> folder, you will unzip the file you downloaded from champmonitoring.org and move them into the Topo folder for your visit.</li>
-</ul>
-
+	
 <h4>Survey Data</h4>
 <ul>
 	<li>Login to www.champmonitoring.org.</li>
 	<li>Choose the watershed where your visit occurs from the Watershed dropdown menu.</li>
+        <li>Choose the year your visit occurs from the Year dropdown menu on the right.</li>
 	<li>Once the page has fully loaded, Click on the <strong>Field Support</strong> tab, then the <strong>Data Check In</strong> tab.</li>
-	<li>Type the visit id number in the <strong>Visit ID</strong> field and hit Enter.</li>
+	<li>Type the Visit ID number in the <strong>Visit ID</strong> field and hit Enter.</li>
 	<li>On the left side of the record you will see a <strong>Blue Cloud with a Down Arrow</strong>. Double Click on the cloud.</li>
 	<li>In the dialog box that opens, use the drop down menu; Select <strong>Topographic Data</strong>.</li>
 	<li>Click on the <Strong>Blue Box with the White Arrow</strong> on the right side of the dialog box for the following:</li>
@@ -47,49 +54,10 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 			<li>TopoData.zip</li>
 		</ul>
 	<li>Another dialog box will open, Save each file. They will go to your Downloads folder.</li>
+        <li>From your <strong>Downloads</strong> folder, move the TopoData.zip folder you downloaded from champmonitoring.org into the Visit ID folder for your visit and unzip.</li>
 </ul>
-
 
 			
-<hr>	
-
-<h3>Repairs to do Before you Open the Survey with the CHaMP Toolbar</h3>
-
-<p>If the survey is from 2011 and has not been opened in a 2015 or 2016 toolbar version. The repairs listed below should be completed before you run any tools in the toolbar because some of the repairs listed below will prevent the several of the tools from running properly or may cause the CHaMP Toolbar or ArcMap to stop working.</p>
-
-<h4>Feature Class Renaming</h4>
-<ul>
-	<li>Rename Water_Extent feature class to WaterExtent.</li>
-	<li>Copy Habitat_Units feature class and rename to Channel_Units.</li>
-	<li>Channel_Units_Field feature class is missing. Copy Channel_Units and rename to Channel_Units_Field.</li>
-	<li>Breaklines feature class is missing.</li>
-		<ul>
-			<li>The Soft_Breaklines and Hard_Breaklines feature class are present.</li>
-			<li>Copy Hard_Breaklines feature class and rename to Breaklines.</li>
-			<li>Add field LineType (Text, 4).</li>
-			<li>Populate LineType field with <u>HARD</u>.</li>
-			<li>Append Soft_Breaklines to Breaklines feature class.</li>
-			<li>Populate LineType field with <u>SOFT</u>, where field value is null.</li>
-		</ul>
-</ul>
-
-<h4>Other Missing tables</h4>
-<ul>
-	<li>Review the survey geodatabase for the following tables.</li>
-		<ul>
-			<li>Log</li>
-			<li>OrthogInfo</li>
-			<li>QaQcLines</li>
-			<li>QaQcPoints</li>
-			<li>QaQcPolygons</li>
-			<li>QaQcSurvey</li>
-			<li>QaQcTIN</li>
-			<li>QaQcVector</li>
-		</ul>
-	<li>Copy any missing tables from another survey geodatabase from the same site or within the same watershed and remove any records they contain.</li>
-	<li>Check the QaQc tables for the <strong>TIMESTAMP</strong> field (Text, 30). Add if not present.</li>  
-</ul>
-
 <hr>
 
 <h3>Open the Survey in Workflow Manager</h3>	
