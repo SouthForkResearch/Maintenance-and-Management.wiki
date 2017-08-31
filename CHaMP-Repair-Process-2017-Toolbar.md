@@ -98,19 +98,19 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Recreate the DEM</h4>
 
-<p>Recreate the DEM if one of the following is true:</p>
+<p><strong>Recreate the DEM if one of the following is true:</strong></p>
 <ul>
 	<li>One or more bankfull or top of bank points do not exist on the DEM raster. This is a <strong>Warning</strong> only and may not be fully corrected by re-running the tool. If this message does not disappear once the DEM has been recreated, then move on.</li>
 	<li>One or more edge of water points do not reside on the DEM data extent. This is an <strong>Error</strong> and must be corrected.</li>
 </ul>
 
-<p>Recreating the DEM</p>
+<p><strong>Recreating the DEM</strong></p>
 <ul>
         <li>Run "Convert Topo TIN to DEM" and then "Detrend DEM" in the Workflow Manager.</li>
         <li>If you receive a <strong>green check mark</strong> next to these tools in the Workflow Manager, re-open the Validate Data window and verify whether the edge of water points error has disappeared. If it has not, move on to "<u>Resolving Edge of Water Points Error</u>" below.</li>
         <li>If you see a <strong>red 'x'</strong> next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
         <ul> 
-                  <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder. Instead of recreating the DEM, skip to the section "<u>Resolving Edge of Water Points Error</u>" below. </li>
+                  <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder. Reload the survey using the Workflow Manager. Instead of recreating the DEM, skip to the section "<u>Resolving Edge of Water Points Error</u>" below. </li>
                   <li>Recreate the DEM manually:</li>
                   <ul>
                             <li>Close the document and reopen. Keep the CHaMP Topo Toolbar closed.</li>
@@ -127,7 +127,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
         <li>If the newly created DEM or Detrended DEM does not align with the rest of the data, stop repair immediately and contact CHaMP GIS Support staff. This is rare, however, it occasionally happens.</li>
 </ul>
 
-<p>Resolving Edge of Water Points Error</p>        
+<p><strong>Resolving Edge of Water Points Error</strong></p>        
 <ul>
         <li>If this message does not disappear once the DEM has been recreated, or you were not able to recreate the DEM, open the <strong>Survey Project layer Manager</strong> and select the DEM, Detrended DEM, Edge of Water Points, and Breaklines. Update the Table of Contents.
 There are two options for repair:</li>
@@ -137,7 +137,7 @@ There are two options for repair:</li>
        </ul>
 </ul>	
 
-<p>Affected Layers</p>
+<p><strong>Affected Layers</strong></p>
 <ul>
         <li>If you recreated the DEM, you must recreate the Detrended DEM and the Stream Surface Rasters ("Create Stream Surface TIN, DEM, and Water Depth").</li>
 </ul>
