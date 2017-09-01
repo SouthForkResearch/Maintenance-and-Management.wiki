@@ -247,7 +247,7 @@ There are two options for repair:</li>
 
 <p>Now that Survey Features and Surfaces have been reviewed for accuracy, Channel Features may be reviewed, created, or recreated in order using the Survey Manager (to view) and the CHaMP Toolbar.</p>
 
-<h4>Wetted Extent</h4>
+<h3>Wetted Extent</h3>
 <ul>
 	<li>Open the Survey Project Layer Manager and add Wetted Extent, Edge of Water Points, and Bankfull Extent to the Table of Contents.</li>
         <li>If either the Wetted or Bankfull feature classes are disconnected or do not extend the length of the DEM, Please stop editing and contact CHaMP GIS Support staff.</li>
@@ -269,7 +269,7 @@ There are two options for repair:</li>
 
 <p><strong>Editing an Existing Wetted Extent/Bankfull Extent</strong></p>
 <ul>	
-        <li>If the Wetted Extent appears to have been created with the Slider tool and looks good, you can also choose to keep it.</li></li>
+        <li>If the Wetted Extent appears to have been created with the Slider tool and looks good, you can also choose to keep it.</li>
 	<li>Check to make sure it is NOT a multi-part feature (one record for multiple polygons) and explode if necessary.</li>
 	<li>If after exploding, you get very small polygons outside the primary polygon. These may be artifacts of the survey point density and are not real. Based on your review of the DEM, you can remove them.</li>
 	<li>Check Attribute Table for the ExtentType field (this is added automatically if you recreate the Wetted Extent).</li>
@@ -296,19 +296,42 @@ There are two options for repair:</li>
         </ul>
 </ul>
 
-
-<h4>Centerline/BankfullCL</h4>
+<h3>Wetted Centerline & Islands</h3>
 <ul>
-	<li>If the feature classes already exist, follow the steps below. Otherwise, create them as you work through the toolbar.</li>
-	<li>Open Attribute Table and check for the field: Channel.</li>
-		<ul>
-			<li>Add the field: Channel (Text, 10).</li>
-			<li>Add value Main or Side to the Channel field for line segments as appropriate.</li>
-		</ul>
-	<li>Start Editing lines.</li>
-	<li>Straighten top and bottom end of each line by removing vertices so Cross Sections in these areas are appropriate.</li>
-	<li>Stop editing and save.</li>
+        <li>Open the Survey Project Layer Manager and add (if present) Edge of Water Points, Wetted Centerline, Wetted Extent, and Wetted Extent Islands to the Table of Contents.</li>
 </ul>
+
+<p><strong>Verify Qualifying Islands and a Correct Centerline</strong></p>
+<ul>
+        <li>The Centerline is calculated based on the presence or absence of islands, so the Islands must be created before the Centerline.</li>
+        <li>Qualifying Islands</li>
+        <ul>
+                <li>Surveys from 2014 and later: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify 
+        <li>Correct Centerline</li>
+        <ul>
+        <li>Centerlines should have blue side channel line segments that loop around any qualifying islands.</li>
+        <li>Another issue that is less apparent is that old versions of the tool route Centerlines around small gaps in the Wetted Extent polygon. Unless a small gap constitutes an island, Centerlines should cross over them or ignore their presence.</li>
+        </ul>
+        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline. I<li>
+<li>If the feature classes already exist, follow the steps below. Otherwise, create them as you work through the toolbar.</li>
+	
+<p><strong>Editing Existing Islands and Centerlines</strong></p>
+<ul>
+        <li>Centerline</li>
+        <ul>
+                <li>Open Attribute Table and check for the field: Channel.</li>
+		<li>Add the field: <strong>Channel</strong> (Text, 10).</li>
+		<li>Add value "Main" or "Side" to the Channel field for line segments as appropriate.</li>
+	</ul> 
+        <li>Islands</li>
+        <ul>
+                <li>Open Attribute Table.</li>
+	        <li>Add fields: <strong>Qualifying</strong> (Numeric, Short) and <strong>IsValid</strong> (Numeric, Short) if they do not exist.</li>
+	
+
+<p><strong>Straighten Ends of Centerline</strong></p>
+</ul>
+        <li>In the case of either recreation, or editing an existing Centerline
 
 
 <h4>WIslands/BIslands</h4>
