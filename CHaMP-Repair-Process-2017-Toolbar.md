@@ -164,7 +164,8 @@ There are two options for repair:</li>
 <p><strong>When to repair</strong></p>
 <ul>
         <li>You receive the message that there is an incorrect number of "in" or "out" flow points.</li>
-        <li>You receive the message that the "in" or "out" flow point does not exist inside the main channel extent polygon, DEM, or Water Depth raster.</li>    
+        <li>You receive the message that the "in" or "out" flow point does not exist inside the main channel extent polygon, DEM, or Water Depth raster.</li>
+        <li>You receive the message that the "in" flow is at a lower elevation that the "out" flow. 
 </ul>
 
 <p><strong>Incorrect number of "in" or "out" flow points</strong></p>
@@ -193,6 +194,11 @@ There are two options for repair:</li>
         <li>Edit and save the new Wetted Extent polygon.</li>
         <li>Then recreate the DEM. Recreate the Stream Surface (Water Depth) rasters later as you go through the workflow in the "<u>Channel Features</u>" section below.</li>
 </ul>
+
+<p><strong>The "in" flow is at a lower elevation that the "out" flow. </p></strong>
+<ul>
+        <li>Usually this is because an operator accidentally designated the flow points incorrectly, and by simply renaming the "in" flow as "out", and vice versa, this is resolved.</li>
+        <li>In some cases, this is not an error, in very flat survey sites. Recreate the Thalweg and this may resolve the issue.</li> 
 
 <p><strong>Affected Layers</strong></p>
 <ul>
@@ -247,6 +253,19 @@ There are two options for repair:</li>
 
 <p>Now that Survey Features and Surfaces have been reviewed for accuracy, Channel Features may be reviewed, created, or recreated in order using the Survey Manager (to view) and the CHaMP Toolbar.</p>
 
+<h3>Thalweg</h3>
+<ul>
+	<li>Create if missing</li>
+	<li>Sometimes a message will appear in the Validate Data window that "thalweg was flipped during validation." Usually this error will correct itself.
+
+</li>Thalweg </li>
+	<li>The Thalweg cannot pass outside the WaterExtent or off the WSEDEM.</li>
+Thalweg passes over a gap in the WaterExtent because of a Dam or a high spot in the DEM.
+If the Thalweg passes over a island you can edit the Thalweg so it goes around the island.
+If the WaterExtent has a gap because of a dam and you cannot move the line around it, you can add a small polygon over the area where the Thalweg crosses a gap surrounding the Thalweg line in both the WaterExtent and Bankfull features.This is a last resort only and should be discussed with your supervisor or CHaMP GIS support staff.
+</ul>
+
+
 <h3>Wetted Extent</h3>
 <ul>
 	<li>Open the Survey Project Layer Manager and add Wetted Extent, Edge of Water Points, and Bankfull Extent to the Table of Contents.</li>
@@ -279,10 +298,11 @@ There are two options for repair:</li>
 		</ul>
 	<li>If you receive the <strong>Error message</strong>: "One or more water extent polygons are not within a bankfull polygon," edit the Bankfull Extent feature minimally at the edges, until the Wetted Extent is fully inside it.</li>
 		<ul>
-			<li>Note: Surveys initially processed using CHaMP Toolbar version 6.0.19.0 or newer will not have this issue.</li>
+			<li>Surveys initially processed using CHaMP Toolbar version 6.0.19.0 or newer will not have this issue.</li>
+                        <li>If the Wetted Extent has been created using the Slider tool, this issue can also be resolved by recreating the Bankfull Extent polygon using the Toolbar.</li>
 			<li>Once WaterExtent is fully within Bankfull, the error message will disappear from the Validate Data window.</li>
 		</ul>
-	<li>Remove any tiny triangles in both features using the Editor. These tiny donuts are not real and are usually less than 10 cm across.</li>
+	<li>Remove any tiny triangles in either the Water or Bankfull Extent features using the Editor. These tiny donuts are not real and are usually less than 10 cm across.</li>
 </ul>
 
 <p><strong>Affected Layers</strong></p>
@@ -304,55 +324,57 @@ There are two options for repair:</li>
 <p><strong>Verify Qualifying Islands and a Correct Centerline</strong></p>
 <ul>
         <li>The Centerline is calculated based on the presence or absence of islands, so the Islands must be created before the Centerline.</li>
-        <li>Qualifying Islands</li>
+        <li><strong>Qualifying Islands</strong></li>
         <ul>
-                <li><strong>Surveys from 2014 and later</strong>: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify that only qualifying islands are marked
-        <li>Correct Centerline</li>
+                <li>Surveys from 2014 and later: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify that only islands (not bars) are marked as Islands.
+                <li>Surveys before 2014: Crews did not distinguish islands and bars, so if any gaps exist in the Wetted Extent, you must go to champmonitoring.org or the CHaMP workbench to determine if there were islands.</li>
+                <ul>
+                           <li>From the CHaMP Workbench, you can select the Visit ID then right-click to view "Visit Properties."</li>
+                           <li>Open the Tab "Channel Units."</li>
+                           <li>Each Channel Unit (designated under "Unit Number") has a "Segment Number."
+                           <li>A "Segment Number" value of '1' means there were no islands; a value of '2' would indicate that the unit was split into multiple segments due to the presence of an island.
+                           <li>Use this information to find any islands, if present. You can add the <strong>Channel Units</strong> and <strong>Channel Unit Markers</strong> to the ToC if you are having difficulty locating which gap in the Extent polygon is a qualifying island.</li>
+                </ul>
+        <li><strong>Correct Centerline</strong></li>
         <ul>
-        <li>Centerlines should have blue side channel line segments that loop around any qualifying islands. If they are missing, recreate the Centerline.</li>
-        <li>Another issue that is less apparent is that old versions of the tool route Centerlines around small gaps in the Wetted Extent polygon. Unless a small gap constitutes an island, Centerlines should cross over them or ignore their presence.</li>
+                <li>If islands are present, Centerlines should have blue side channel line segments that loop around any qualifying islands, in addition to a red main channel segment that follows the middle of the main channel. If they are missing when they should be present, recreate the Centerline.</li>
+                <li>Another issue that is less apparent is that old versions of the tool route Centerlines around small gaps in the Wetted Extent polygon. Unless a small gap constitutes an island, Centerlines should cross over them or ignore their presence.</li>
         </ul>
-        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline.<li>
+        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline features.<li>
 </ul>
 
 <p><strong>Editing Existing Islands and Centerlines</strong></p>
 <ul>
-        <li>The fastest way to ensure the Islands and Centerline layer meets the necessary criteria is to simply recreate both features and verify any qualifying islands. If you do not recreate the features, the final check is to ensure they have the following attribute fields.</li>
-        <li>Centerline</li>
+        <li>The fastest way to ensure the Islands and Centerline layer meets the necessary criteria is to simply recreate both features after verifying whether there are any qualifying islands. However, if there is no need to recreate the features, and you wish to keep the original features, the only check is to ensure they have the following attribute fields.</li>
+        <li><strong>Centerline</strong></li>
         <ul>
                 <li>Open Attribute Table and check for the field: Channel.</li>
 		<li>Add the field: <strong>Channel</strong> (Text, 10).</li>
 		<li>Add value "Main" or "Side" to the Channel field for line segments as appropriate.</li>
 	</ul> 
-        <li>Islands</li>
+        <li><strong>Islands</strong></li>
         <ul>
                 <li>Open Attribute Table.</li>
 	        <li>Add fields: <strong>Qualifying</strong> (Numeric, Short) and <strong>IsValid</strong> (Numeric, Short).</li>
-	
+       </ul>
+</ul>	
 
 <p><strong>Straighten Ends of Centerline</strong></p>
-</ul>
-        <li>In the case of either recreation, or editing an existing Centerline
-
-
-<h4>WIslands/BIslands</h4>
 <ul>
-	<li>Open Attribute Table.</li>
-	<li>Add fields: Qualifying (Numeric, Short) and IsValid (Numeric, Short) if they do not exist.</li>
+        <li>In the case of either recreation, or editing an existing Centerline, the main edit needed is to straighten the Centerline at both the top and bottom of the survey, as naturally the Centerline can curve at the ends. This will help ensure that Cross Sections start perpendicular to the Centerline and main channel at each end, to capture the most data.</li>.
+</ul>
+
+<p><strong>Affected Layers</strong></p>
+<ul>
+        <li>If you regenerate the Islands and Centerline, or edit the geometry of the Centerline</li>
+        <ul>
+                 <li>Recreate the Wetted Cross Sections</li>
+        </ul>
 </ul>
 
 
 <hr>
 
-
-<h4>Thalweg</h4>
-<ul>
-	<li>Create if missing</li>
-	<li>Repair as needed based on the Validate Data window error message.</li>
-	<li>Check the Thalweg in and out points to make sure they fall on the DEM and Water_Depth rasters.</li>
-	<li>The red vertex (point) on the Thalweg line should be on the <strong>in</strong> point. If this is not the case, contact GIS Support staff.</li>
-	<li>The Thalweg cannot pass outside the WaterExtent or off the WSEDEM.</li>
-</ul>
 
 
 <h4>WaterExtent</h4>
