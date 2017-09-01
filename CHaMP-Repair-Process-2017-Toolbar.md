@@ -306,17 +306,18 @@ There are two options for repair:</li>
         <li>The Centerline is calculated based on the presence or absence of islands, so the Islands must be created before the Centerline.</li>
         <li>Qualifying Islands</li>
         <ul>
-                <li>Surveys from 2014 and later: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify 
+                <li><strong>Surveys from 2014 and later</strong>: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify that only qualifying islands are marked
         <li>Correct Centerline</li>
         <ul>
-        <li>Centerlines should have blue side channel line segments that loop around any qualifying islands.</li>
+        <li>Centerlines should have blue side channel line segments that loop around any qualifying islands. If they are missing, recreate the Centerline.</li>
         <li>Another issue that is less apparent is that old versions of the tool route Centerlines around small gaps in the Wetted Extent polygon. Unless a small gap constitutes an island, Centerlines should cross over them or ignore their presence.</li>
         </ul>
-        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline. I<li>
-<li>If the feature classes already exist, follow the steps below. Otherwise, create them as you work through the toolbar.</li>
-	
+        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline.<li>
+</ul>
+
 <p><strong>Editing Existing Islands and Centerlines</strong></p>
 <ul>
+        <li>The fastest way to ensure the Islands and Centerline layer meets the necessary criteria is to simply recreate both features and verify any qualifying islands. If you do not recreate the features, the final check is to ensure they have the following attribute fields.</li>
         <li>Centerline</li>
         <ul>
                 <li>Open Attribute Table and check for the field: Channel.</li>
@@ -326,7 +327,7 @@ There are two options for repair:</li>
         <li>Islands</li>
         <ul>
                 <li>Open Attribute Table.</li>
-	        <li>Add fields: <strong>Qualifying</strong> (Numeric, Short) and <strong>IsValid</strong> (Numeric, Short) if they do not exist.</li>
+	        <li>Add fields: <strong>Qualifying</strong> (Numeric, Short) and <strong>IsValid</strong> (Numeric, Short).</li>
 	
 
 <p><strong>Straighten Ends of Centerline</strong></p>
