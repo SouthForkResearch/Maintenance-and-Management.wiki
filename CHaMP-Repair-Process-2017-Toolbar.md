@@ -226,7 +226,7 @@ There are two options for repair:</li>
         <li>Make sure Breakline vertices fell on original points. If they did, move the line until it snaps to the relocated point.</li>
         <li>Run the Update Z Values for Breakline Vertices tool.</li>
 </ul>
-<p><strong>If there are Crossed Breaklines</strong></p>
+<p><strong>Crossed Breaklines</strong></p>
 <ul>
         <li>This is rare and will be indicated with a validation error/warning.</li>
         <li>Make sure hard Breaklines do not cross. If they do, either edit out a section or move the line and point. If Breaklines have crossed, you will need to remove any vertices created by ArcMap where the cross occurred.</li>
@@ -273,6 +273,7 @@ There are two options for repair:</li>
 <ul>
 	<li>Create if missing</li>
 	<li>Sometimes an error message will appear in the Validate Data window that "thalweg was flipped during validation." Usually this error will correct itself if you move on.</li>
+        <li>The red vertex (point) on the Thalweg line should be on the in point. If this is not the case, contact GIS Support staff.</li>
 </ul>
 
 <p><strong>When to Repair</strong></p>
@@ -305,6 +306,7 @@ There are two options for repair:</li>
                         <li>Edit using the Slider tool to find an average water height that most aligns to the Edge of Water Points. Save the polygon using the tool.</li>
                </ul>
          <li>After creating the polygon, if there are small polygons of water disconnected from the main channel, those can be removed using an Editor session. The Wetted Extent should consist of only one polygon.</li>
+         <li>Remove any tiny triangles in either the Water or Bankfull Extent features using the Editor. These tiny donuts are not real and are usually less than 10 cm across.</li>
          <li><strong>Caution!</strong> If you recreate the WaterExtent and it no longer extends the length of the DEM, delete the feature class you just created and rename WExtent_orig to WaterExtent. This is due to an insufficient number of left and right wetted edge of water points, which will not allow the Create Wetted Extent tool to work properly. Note this in the ReadME document and work with the original extent as best you can.</li>		
 </ul>
 
@@ -357,12 +359,13 @@ There are two options for repair:</li>
                            <li>A "Segment Number" value of '1' means there were no islands; a value of '2' would indicate that the unit was split into multiple segments due to the presence of an island.
                            <li>Use this information to find any islands, if present. You can add the <strong>Channel Units</strong> and <strong>Channel Unit Markers</strong> to the ToC if you are having difficulty locating which gap in the Extent polygon is a qualifying island.</li>
                 </ul>
+        </ul>
         <li><strong>Correct Centerline</strong></li>
         <ul>
                 <li>If islands are present, Centerlines should have blue side channel line segments that loop around any qualifying islands, in addition to a red main channel segment that follows the middle of the main channel. If they are missing when they should be present, recreate the Centerline.</li>
                 <li>Another issue that is less apparent is that old versions of the tool route Centerlines around small gaps in the Wetted Extent polygon. Unless a small gap constitutes an island, Centerlines should cross over them or ignore their presence.</li>
         </ul>
-        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline features.<li>
+        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline features.</li>
 </ul>
 
 <p><strong>Editing Existing Islands and Centerlines</strong></p>
