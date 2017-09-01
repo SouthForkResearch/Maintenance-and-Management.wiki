@@ -210,7 +210,7 @@ There are two options for repair:</li>
         <li>Run the Update Z Values for Breakline Vertices tool.</li>
 </ul>
 <p><strong>Crossed Breaklines</strong></p>
-<u>
+<ul>
         <li>This is rare and will likely be found/indicated with a validation error/warning.
         <li>Make sure hard Breaklines do not cross. If they do, either edit out a section or move the line and point. If Breaklines have crossed, you will need to remove any vertices created by ArcMap where the cross occurred.</li>
         <li>Run the Update Z Values for Breakline Vertices tool if you edit any Breaklines.</li>
