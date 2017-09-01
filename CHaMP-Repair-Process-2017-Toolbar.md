@@ -221,6 +221,8 @@ There are two options for repair:</li>
 		</ul>
 </ul>
 
+<hr>
+
 <h3>Channel Features</h3>
 
 <p>Features may now be reviewed or created in order using the Survey Manager (to view) and the Toolbar</p>
