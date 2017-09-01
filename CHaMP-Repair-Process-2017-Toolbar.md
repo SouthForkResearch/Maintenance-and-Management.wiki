@@ -94,7 +94,9 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <hr>
 
-<h3>Repairing Surveys 2011-present with the 2017 Toolbar</h3></h3>
+<h3>Survey Features and Surfaces</h3></h3>
+
+<p>These are the underlying points and surfaces that help inform the creation of the Channel Features. Thus, these should be repaired first before going through the Workflow Manager in order.
 
 <h3>Recreate the DEM</h3>
 
@@ -108,7 +110,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <ul>
         <li>Run "Convert Topo TIN to DEM" and then "Detrend DEM" in the Workflow Manager.</li>
         <li><strong>If you receive a green check mark</strong> next to these tools in the Workflow Manager, re-open the Validate Data window and verify whether the edge of water points error has disappeared. If it has not, move on to "<u>Resolving Edge of Water Points Error</u>" below.</li>
-        <li><strong>If you see a red 'x'</strong> next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
+        <li><strong>If you receive a red 'x'</strong> next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
         <ul> 
                   <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder. Reload the survey using the Workflow Manager. Instead of recreating the DEM, skip to the section "<u>Resolving Edge of Water Points Error</u>" below. </li>
                   <li>Recreate the DEM manually:</li>
@@ -144,21 +146,10 @@ There are two options for repair:</li>
                 <li>The Detrended DEM</li>
                 <li>The Stream Surface Rasters (Stream Surface TIN, DEM, and Water Depth)</li>
         </ul>
-</ul>
-
-<h3>Control_Points Feature Class Updates (2011 Surveys only)</h3>
-<p><strong>When to make this repair:</strong> If your survey is from 2011</p>
-	           
-<ul>       
-        <li>Use Add Data > TopoData > SurveyData > Control_Points.shp</li>
-        <li>Open Attribute Table.</li>
-	<li>Add field: <strong>Type</strong> (Text, 10).</li>
-	<li>Populate field with one of the following values.</li>
-		<ul>
-			<li><u>Control</u> for Code <strong>cp</strong></li>
-			<li><u>Benchmark</u> for Code <strong>bm</strong></li>
-			<li><u>Backsight</u> for Code <strong>bs</strong></li>
-		</ul>
+        <li>If you moved an Edge of Water point:</li>
+        <ul>
+                <li>Any Breakline associated with the point -- see "<u>Breaklines</u>" below.</li>
+        </ul>
 </ul>
 
 <h3>Topo Points</h3>
@@ -195,12 +186,44 @@ There are two options for repair:</li>
         <ul>
                        <li>Thalweg</li>
         </ul> 
-        <li>In general</li>
+        <li>In general, if a Topo Point is moved/edited</li>
         <ul>
-                       <li>All layers -- Topo Points are the underlying basis that informs the DEM creation and location of edge of water, etc. This is why Topo Points are never moved more than 20cm.</li>
-        </ul>
+                       <li>All layers in Workflow Manager -- Topo Points are the underlying basis that informs the DEM creation and location of edge of water, etc. This is why Topo Points are never moved more than 20cm.</li>
+                       <li>Breaklines  -- See "<u>Breaklines</u>" below.</li>
+	</ul>
 </ul>
 
+<h3>Breaklines</h3>
+
+<p><strong>If you have moved any Topo or Edge of Water points</strong></p>
+<ul>
+        <li>You may need to move the ends of any Breaklines which fall on those points.</li>
+        <li>Make sure Breakline vertices fell on original points. If they did, move the line until it snaps to the relocated point.</li>
+        <li>Run the Update Z Values for Breakline Vertices tool.</li>
+</ul>
+<p><strong>In General</strong></p>
+        <li>Make sure hard Breaklines do not cross. If they do, either edit out a section or move the line and point. If Breaklines have crossed, you will need to remove any vertices created by ArcMap where the cross occurred.</li>
+        <li>Run the Update Z Values for Breakline Vertices tool if you edit any Breaklines.</li>
+</ul>
+
+<h3>Control_Points Feature Class Updates (2011 Surveys only)</h3>
+<p><strong>When to make this repair:</strong> If your survey is from 2011</p>
+	           
+<ul>       
+        <li>Use Add Data > TopoData > SurveyData > Control_Points.shp</li>
+        <li>Open Attribute Table.</li>
+	<li>Add field: <strong>Type</strong> (Text, 10).</li>
+	<li>Populate field with one of the following values.</li>
+		<ul>
+			<li><u>Control</u> for Code <strong>cp</strong></li>
+			<li><u>Benchmark</u> for Code <strong>bm</strong></li>
+			<li><u>Backsight</u> for Code <strong>bs</strong></li>
+		</ul>
+</ul>
+
+<h3>Channel Features</h3>
+
+<p>Features may now be reviewed or created in order using the Survey Manager (to view) and the Toolbar</p>
 
 <h4>WaterExtent/Bankfull Updates</h4>
 <ul>
@@ -261,14 +284,6 @@ There are two options for repair:</li>
 	<li>The Thalweg cannot pass outside the WaterExtent or off the WSEDEM.</li>
 </ul>
 
-<h4>Breaklines</h4>
-<ul>
-	<li>If you have moved any Topo or Edge of Water points, you may need to move the ends of any Breaklines which
-		fall on those points.</li>
-	<li>Make sure Breakline vertices fell on original points. If they did, move the line until it snaps to the relocated point.</li>
-	<li>Make sure hard Breaklines do not cross.  If they do, either edit out a section or move the line and point. If Breaklines have crossed, you will need to remove any vertices created by ArcMap where the cross occurred.</li>
-	<li>Run the Update Z Values for Breakline Vertices tool if you edit any Breaklines.</li>
-</ul>
 
 <h4>WaterExtent</h4>
 <ul>
