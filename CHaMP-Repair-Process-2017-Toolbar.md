@@ -189,7 +189,7 @@ There are two options for repair:</li>
         <li>Add the Topo Points, Wetted Extent, DEM, and Water Depth to the ToC using the Layer Manager.</li>
 	<li>If the points do not fall within these polygons/rasters, see if you can edit the WaterExtent minimally to get the Topo Point(s) inside.</li>
         <li>First, save the original WExtent polygon.</li>
-        <li>Remove the layers from the ToC using the "Unselect all layers in the tree below" option in the Layer Manager.</li>.
+        <li>Remove the layers from the ToC using the "Unselect all layers in the tree below" option in the Layer Manager.</li>
         <li>Make a copy and rename the original file by going to ArcCatalog: Topography > TIN0001 > Stages > Wetted. Make a copy of "WExtent.shp" as "WExtent_orig.shp"</li>
         <li>Edit and save the new Wetted Extent polygon.</li>
         <li>Then recreate the DEM. Recreate the Stream Surface (Water Depth) rasters later as you go through the workflow in the "<u>Channel Features</u>" section below.</li>
@@ -228,9 +228,24 @@ There are two options for repair:</li>
 </ul>
 <p><strong>If there are Crossed Breaklines</strong></p>
 <ul>
-        <li>This is rare and will be indicated with a validation error/warning.
+        <li>This is rare and will be indicated with a validation error/warning.</li>
         <li>Make sure hard Breaklines do not cross. If they do, either edit out a section or move the line and point. If Breaklines have crossed, you will need to remove any vertices created by ArcMap where the cross occurred.</li>
         <li>Run the Update Z Values for Breakline Vertices tool if you edit any Breaklines.</li>
+</ul>
+
+<p><strong>Missing Breakline Topo Points</strong></p>
+<ul>
+        <li>This is rare and will be indicated with a validation error/warning.</li>
+        <li>If breaklines do not have points associated with them, follow the steps below.</li>
+        <ul>
+                  <li>Select the breaklines which do not have points.</li>
+                  <li>Export them to a new features class: BreaklinesforPoints</li>
+                  <li>Use the Feature Vertices to Points tool to Output Feature Class:</li>
+                  <li>Input Features: BreaklinesforPoints</li>
+                  <li>Output Feature Class: Topo_Points_New</li>
+                  <li>Point Type (optional: All).</li>
+                  <li>Append Topo_Points_New to Topo_Points.</li>
+        </ul>
 </ul>
 
 <h3>Control_Points Feature Class Updates (2011 Surveys only)</h3>
