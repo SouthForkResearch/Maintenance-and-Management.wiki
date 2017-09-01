@@ -161,6 +161,47 @@ There are two options for repair:</li>
 		</ul>
 </ul>
 
+<h3>Topo Points</h3>
+<p><strong>When to repair</strong></p>
+<ul>
+        <li>You receive the message that there is an incorrect number of "in" or "out" flow points.</li>
+        <li>You receive the message that the "in" or "out" flow point does not exist inside the main channel extent polygon, DEM, or Water Depth raster.</li>    
+</ul>
+
+<p><strong>Incorrect number of "in" or "out" flow points</strong></p>
+<ul>
+	<li>This is typically due to there not being a designated <strong>in</strong> and <strong>out</strong> point in the Topo Points layer.</li>
+        <li>Using the Layer Manager, add Topo Points, Edge of Water Points, and Wetted Extent to the ToC.</li>
+        <li>Using the "lw" and "rw" designation, determine which end is the <strong>in</strong> flow (top of survey) and which end of the survey is the <strong>out</strong> flow (bottom of survey).</li>
+        <li>Rename the two <strong>wg</strong> points closest to the top and the bottom of the survey, by changing the "Code" attribute value from "wg" to either "in" or "out".</li> 
+        <li>The points should then change to be symbolized as stars instead of points.</li>
+        <li><strong>Recreate the Thalweg</strong> after this step, as the Thalweg should use the <strong>in</strong> and <strong>out</strong> points as endpoints.
+</ul>
+
+<p><strong>The "in" or "out" flow point does not exist inside the main channel extent polygon</p></strong>
+<ul>
+	<li>Both points need to fall within the following feature classes or rasters.</li>
+		<ul>
+			<li>Water Extent feature class</li>
+			<li>DEM raster</li>
+			<li>Water Depth raster</li>
+		</ul>
+	<li>If they do not, edit the WaterExtent minimally until the Topo Points are inside, and then recreate the DEM. Recreate the Stream Surface (Water Depth) rasters as you go through the workflow.</li>
+</ul>
+
+<p><strong>Affected Layers</strong></p>
+<ul>
+        <li>If <strong>in</strong>/<strong>out</strong> points are designated/moved</li>
+        <ul>
+                       <li>Thalweg</li>
+        </ul> 
+        <li>In general</li>
+        <ul>
+                       <li>All layers -- Topo Points are the underlying basis that informs the DEM creation and location of edge of water, etc. This is why Topo Points are never moved more than 20cm.</li>
+        </ul>
+</ul>
+
+
 <h4>WaterExtent/Bankfull Updates</h4>
 <ul>
 	<li>If the WaterExtent and Bankfull feature classes are present, follow the steps below. Otherwise, create them as you process the visit through the toolbar.</li>
@@ -200,14 +241,6 @@ There are two options for repair:</li>
 	<li>Stop editing and save.</li>
 </ul>
 
-<h4>Channel_Units</h4>
-<ul>
-	<li>Channel Unit polygons should not overlap or have small gaps.</li>
-	<li>Channel Unit polygons should start and stop based on the Channel Unit Markers.</li>
-	<li>You will see a warning in the Validation window if overlapping occurs. The warning denotes which channel unit polygons overlap by number.</li>
-	<li>The other 2 issues must be checked visually.</li>
-	<li>Start Editing and repair.</li>
-</ul>
 
 <h4>WIslands/BIslands</h4>
 <ul>
@@ -215,20 +248,6 @@ There are two options for repair:</li>
 	<li>Add fields: Qualifying (Numeric, Short) and IsValid (Numeric, Short) if they do not exist.</li>
 </ul>
 
-<h4>Topo Points</h4>
-<ul>
-	<li>Check Topo Points for and <strong>in</strong> and <strong>out</strong> points.</li>
-	<li>If the <strong>in</strong> or <strong>out</strong> point is not present, rename the two <strong>wg</strong> points closest to the
-		top and the bottom of the survey.</li>
-	<li>The <strong>in</strong> point should be at the top of the survey and the <strong>out</strong> point at the bottom.</li>
-	<li>Both points need to fall within the following feature classes or rasters.</li>
-		<ul>
-			<li>WaterExtent feature class</li>
-			<li>DEM raster</li>
-			<li>Water_Depth raster</li>
-		</ul>
-	<li>If they do not, edit the WaterExtent so they do and then recreate the rasters.</li>
-</ul>
 
 <hr>
 
