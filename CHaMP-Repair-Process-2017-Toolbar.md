@@ -85,7 +85,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
         <li>When running processes through the <strong>Workflow Manager</strong>, the Toolbar automatically updates the visible layers in the Table of Contents (ToC) using the <strong>Survey Project Layer Manager</strong>. This adds the data to the map as a layer package with useful symbolization, which you will want as a helpful visualization when repairing most features.</li>
         <li><strong>Add Data</strong> simply adds the shapefile as a standard point, line, or polygon feature to the ToC. This should be used when you only need to do a simple repair, such as adding an attribute field.</li>
         <li>To select what layers you see using the <strong>Survey Project Layer Manager</strong>, open this tool and check the box next to the relevant layer.</li>
-        <li>The tool will usually save these settings as you continue using the <strong>Workflow Manager</strong> to run processes, so if there are layers that continue to be added to the ToC when you no longer wish to view them, go back into the <strong>Survey Project Layer Manager</strong>, select "Unselect all layers in the tree below." and hit "Update Table of Contents" to clear out everything from the ToC.</li>
+        <li>The tool will usually save these settings as you continue using the <strong>Workflow Manager</strong> to run processes, so if there are layers that continue to be added to the ToC when you no longer wish to view them, go back into the <strong>Survey Project Layer Manager</strong>, select "Unselect all layers in the tree below" and hit "Update Table of Contents" to clear out everything from the ToC.</li>
 </ul>
 
 <h4>Order of Repair and Dependencies</h4>	
@@ -123,7 +123,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
                   <li>Recreate the DEM manually:</li>
                   <ul>
                             <li>Close Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder.</li>
-                            <li>Go into the TopoData > TIN0001 folder and save the original DEM as “DEM_Orig”</li>
+                            <li>Go into the Topography > TIN0001 folder and save the original DEM as “DEM_Orig”</li>
                             <li>Re-open ArcMap, keeping the CHaMP Topo Toolbar closed.</li>
                             <li>Open the TIN to Raster tool inside 3D Analyst Tools > Conversion > From TIN </li>
                             <li>Use the “tin” file inside the TIN0001 folder. Set the output as “DEM”.</li>
@@ -172,7 +172,7 @@ There are two options for repair:</li>
 	<li>This is typically due to there not being a designated <strong>in</strong> and <strong>out</strong> point in the Topo Points layer.</li>
         <li>Using the Layer Manager, add Topo Points, Edge of Water Points, and Wetted Extent to the ToC.</li>
         <li>Using the "lw" and "rw" designation, determine which end is the <strong>in</strong> flow (top of survey) and which end of the survey is the <strong>out</strong> flow (bottom of survey).</li>
-        <li>Rename the two <strong>wg</strong> points closest to the top and the bottom of the survey, by changing the "Code" attribute value from "wg" to either "in" or "out".</li> 
+        <li>Rename the two <strong>wg</strong> points closest to the top and the bottom of the survey, by changing the <strong>Code</strong> attribute value from "wg" to either "in" or "out".</li> 
         <li>The points should then change to be symbolized as stars instead of points.</li>
         <li><strong>Recreate the Thalweg</strong> after this step, as the Thalweg should use the <strong>in</strong> and <strong>out</strong> points as endpoints.
 </ul>
@@ -185,7 +185,10 @@ There are two options for repair:</li>
 			<li>DEM raster</li>
 			<li>Water Depth raster</li>
 		</ul>
-	<li>If they do not, edit the WaterExtent minimally until the Topo Points are inside, and then recreate the DEM. Recreate the Stream Surface (Water Depth) rasters as you go through the workflow.</li>
+	<li>If they do not, see if you can edit the WaterExtent minimally to get the Topo Point(s) inside.</li>
+        <li>First, save the original WExtent polygon. Rename the original file by going to ArcCatalog: Topography > TIN0001 > Stages > Wetted. Make a copy of "WExtent.shp" as "WExtent_orig.shp"</li>
+        <li>Edit and save the new Wetted Extent polygon.</li>
+        <li>Then recreate the DEM. Recreate the Stream Surface (Water Depth) rasters later as you go through the workflow in the "<u>Channel Features</u>" section below.</li>
 </ul>
 
 <p><strong>Affected Layers</strong></p>
@@ -194,6 +197,10 @@ There are two options for repair:</li>
         <ul>
                        <li>Thalweg</li>
         </ul> 
+        <li>If you edit a Wetted Extent polygon to include a Topo Point:</li>
+        <ul>
+                       <li>See "<u>Wetted Extent</u>" below.</li>
+        </ul>
         <li>In general, if a Topo Point is majorly moved/edited</li>
         <ul>
                        <li>All layers in Workflow Manager -- Topo Points are the underlying basis that informs the DEM creation and location of edge of water/channel features etc. This is why Topo Points are not usually moved more than 20cm or far enough to greatly change their Z-value (elevation value).</li>
@@ -209,9 +216,9 @@ There are two options for repair:</li>
         <li>Make sure Breakline vertices fell on original points. If they did, move the line until it snaps to the relocated point.</li>
         <li>Run the Update Z Values for Breakline Vertices tool.</li>
 </ul>
-<p><strong>Crossed Breaklines</strong></p>
+<p><strong>If there are Crossed Breaklines</strong></p>
 <ul>
-        <li>This is rare and will likely be found/indicated with a validation error/warning.
+        <li>This is rare and will be indicated with a validation error/warning.
         <li>Make sure hard Breaklines do not cross. If they do, either edit out a section or move the line and point. If Breaklines have crossed, you will need to remove any vertices created by ArcMap where the cross occurred.</li>
         <li>Run the Update Z Values for Breakline Vertices tool if you edit any Breaklines.</li>
 </ul>
@@ -235,11 +242,28 @@ There are two options for repair:</li>
 
 <h3>Channel Features</h3>
 
-<p>Now that Survey Features and Surfaces have been reviewed for accuracy, Channel Features may be reviewed or created in order using the Survey Manager (to view) and the Toolbar</p>
+<p>Now that Survey Features and Surfaces have been reviewed for accuracy, Channel Features may be reviewed, created, or recreated in order using the Survey Manager (to view) and the CHaMP Toolbar.</p>
 
-<h4>WaterExtent/Bankfull Updates</h4>
+<h4>Wetted Extent</h4>
 <ul>
-	<li>If the WaterExtent and Bankfull feature classes are present, follow the steps below. Otherwise, create them as you process the visit through the toolbar.</li>
+	<li>Open the Survey Project Layer Manager and add Wetted Extent, Edge of Water Points, and Bankfull Extent to the Table of Contents.</li>
+</ul>
+
+<p><strong>Recreation</strong></p>
+<ul>
+        <li>If the Wetted Extent was obviously not created using the Slider tool (is snapped to the Edge of Water Points at each vertex, rather than following a smooth path shaped by the DEM) or would require more than a few edits to fall fully within the Bankfull polygon, recreate it.</li>
+		<ul>
+			<li>Rename Wetted Extent feature class to maintain the original crew interpretation.</li>
+                        <li>Do this by first clearing the ToC using the "Unselect all layers in the tree below" option in the Layer Manager.</li>
+			<li>Rename the file by going to Add Data: Topography > TIN0001 > Stages > Wetted and changing "WExtent.shp" to "WExtent_orig.shp"</li>
+                        <li>Run the Create Wetted Extent tool.</li>
+                        <li>Edit using the Slider tool to find an average water height that most aligns to the Edge of Water Points. Save the polygon using the tool.</li>
+                        <li>After creating the polygon, if there are small polygons of water disconnected from the main channel, those can be removed using an Editor session.</li>
+			<li>If you have recreated Wetted Extent you will need to edit or recreate the Channel Units so that they are clipped to the new Wetted Extent polygon.</li>
+			<li><strong>Caution!</strong> If you recreate the WaterExtent and it no longer extends the length of the DEM, delete the feature class you just created and rename WExtent_orig to WaterExtent. This is due to an insufficient number of left and right wetted edge of water points, which . You need to note this in the ReadME document and work with the original extent as best you can.</li>		
+		</ul>
+	<li>If either the WaterExtent or Bankfull feature classes are disconnected or do not extend the length of the DEM. Please stop editing and contact CHaMP GIS Support staff.</li>
+        <li>If the WaterExtent and Bankfull feature classes are present, follow the steps below. Otherwise, create them as you process the visit through the toolbar.</li>
 	<li>Check both feature classes to make sure they are NOT multi-part features and explode them if necessary.</li>
 	<li>If after exploding, you get very small polygons outside the primary polygon. These may be artifacts of the survey point density and are not real. Based on your review of the DEM, you can remove them.</li>
 	<li>Check Attribute Table for the ExtentType field.</li>
@@ -253,15 +277,18 @@ There are two options for repair:</li>
 			<li>Once WaterExtent is fully within Bankfull, the error message will disappear from the Validate Data window.</li>
 		</ul>
 	<li>Remove any tiny triangles in both features using the Editor. These tiny donuts are not real and are usually less than 10 cm across.</li>
-	<li>If the WaterExtent was obviously not created using the Slider tool and does not follow the visible channel in the DEM or would require more than a few edits to fall fully within the Bankfull polygon. Recreate it.</li>
-		<ul>
-			<li>Rename WaterExtent feature class to WaterExtent_orig to maintain the original crew interpretation.</li>
-			<li>Run the Create Water Extent tool.</li>
-			<li>If you have recreated WaterExtent you may need to recreate the Channel_Units so they show the more appropriate area.</li>
-			<li><strong>Caution!</strong> If you recreate the WaterExtent and it no longer extends the length of the DEM, delete the feature class you just created and rename WaterExtent_orig to WaterExtent. This WaterExtent is not creatable using the Slider tool because of lack of left and right wetted edge of water points. You need to note this in the ReadME document and work with the original extent as best you can!!!</li>		
-		</ul>
-	<li>If either the WaterExtent or Bankfull feature classes are disconnected or do not extend the length of the DEM. Please stop editing and contact CHaMP GIS Support staff.</li>
 </ul>
+
+<p><strong>Affected Layers</strong></p>
+<ul>
+        <li>If you recreate a Wetted Extent polygon:</li>
+        <ul>
+                <li>Recreate Wetted Centerline and Islands.</li>
+                <li>Recreate Wetted Cross Sections.</li>
+                <li>Recreate (and clip) Channel Unit polygons.</li>
+                <li>Recreate Stream Surface TIN, DEM, and Water Depth rasters.</li>
+        </ul>
+        <li>If you edit an existing Wetted Extent polygon:</li>
 
 <h4>Centerline/BankfullCL</h4>
 <ul>
