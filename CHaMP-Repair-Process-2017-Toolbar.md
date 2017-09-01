@@ -181,12 +181,15 @@ There are two options for repair:</li>
 <ul>
 	<li>Both points need to fall within the following feature classes or rasters.</li>
 		<ul>
-			<li>Water Extent feature class</li>
+			<li>Wetted Extent feature class</li>
 			<li>DEM raster</li>
 			<li>Water Depth raster</li>
 		</ul>
-	<li>If they do not, see if you can edit the WaterExtent minimally to get the Topo Point(s) inside.</li>
-        <li>First, save the original WExtent polygon. Rename the original file by going to ArcCatalog: Topography > TIN0001 > Stages > Wetted. Make a copy of "WExtent.shp" as "WExtent_orig.shp"</li>
+        <li>Add the Topo Points, Wetted Extent, DEM, and Water Depth to the ToC using the Layer Manager.</li>
+	<li>If the points do not fall within these polygons/rasters, see if you can edit the WaterExtent minimally to get the Topo Point(s) inside.</li>
+        <li>First, save the original WExtent polygon.</li>
+        <li>Remove the layers from the ToC using the "Unselect all layers in the tree below" option in the Layer Manager.</li>.
+        <li>Make a copy and rename the original file by going to ArcCatalog: Topography > TIN0001 > Stages > Wetted. Make a copy of "WExtent.shp" as "WExtent_orig.shp"</li>
         <li>Edit and save the new Wetted Extent polygon.</li>
         <li>Then recreate the DEM. Recreate the Stream Surface (Water Depth) rasters later as you go through the workflow in the "<u>Channel Features</u>" section below.</li>
 </ul>
@@ -247,9 +250,10 @@ There are two options for repair:</li>
 <h4>Wetted Extent</h4>
 <ul>
 	<li>Open the Survey Project Layer Manager and add Wetted Extent, Edge of Water Points, and Bankfull Extent to the Table of Contents.</li>
+        <li>If either the Wetted or Bankfull feature classes are disconnected or do not extend the length of the DEM, Please stop editing and contact CHaMP GIS Support staff.</li>
 </ul>
 
-<p><strong>Recreation</strong></p>
+<p><strong>Recreating the Wetted Extent</strong></p>
 <ul>
         <li>If the Wetted Extent was obviously not created using the Slider tool (is snapped to the Edge of Water Points at each vertex, rather than following a smooth path shaped by the DEM) or would require more than a few edits to fall fully within the Bankfull polygon, recreate it.</li>
 		<ul>
@@ -258,12 +262,14 @@ There are two options for repair:</li>
 			<li>Rename the file by going to Add Data: Topography > TIN0001 > Stages > Wetted and changing "WExtent.shp" to "WExtent_orig.shp"</li>
                         <li>Run the Create Wetted Extent tool.</li>
                         <li>Edit using the Slider tool to find an average water height that most aligns to the Edge of Water Points. Save the polygon using the tool.</li>
-                        <li>After creating the polygon, if there are small polygons of water disconnected from the main channel, those can be removed using an Editor session.</li>
-			<li>If you have recreated Wetted Extent you will need to edit or recreate the Channel Units so that they are clipped to the new Wetted Extent polygon.</li>
-			<li><strong>Caution!</strong> If you recreate the WaterExtent and it no longer extends the length of the DEM, delete the feature class you just created and rename WExtent_orig to WaterExtent. This is due to an insufficient number of left and right wetted edge of water points, which . You need to note this in the ReadME document and work with the original extent as best you can.</li>		
-		</ul>
-	<li>If either the WaterExtent or Bankfull feature classes are disconnected or do not extend the length of the DEM. Please stop editing and contact CHaMP GIS Support staff.</li>
-        <li>If the WaterExtent and Bankfull feature classes are present, follow the steps below. Otherwise, create them as you process the visit through the toolbar.</li>
+               </ul>
+         <li>After creating the polygon, if there are small polygons of water disconnected from the main channel, those can be removed using an Editor session. The Wetted Extent should consist of only one polygon.</li>
+         <li><strong>Caution!</strong> If you recreate the WaterExtent and it no longer extends the length of the DEM, delete the feature class you just created and rename WExtent_orig to WaterExtent. This is due to an insufficient number of left and right wetted edge of water points, which will not allow the Create Wetted Extent tool to work properly. Note this in the ReadME document and work with the original extent as best you can.</li>		
+</ul>
+
+<p><strong>Editing an Existing Wetted Extent</strong></p>
+<ul>	
+        <li></li>
 	<li>Check both feature classes to make sure they are NOT multi-part features and explode them if necessary.</li>
 	<li>If after exploding, you get very small polygons outside the primary polygon. These may be artifacts of the survey point density and are not real. Based on your review of the DEM, you can remove them.</li>
 	<li>Check Attribute Table for the ExtentType field.</li>
@@ -285,7 +291,7 @@ There are two options for repair:</li>
         <ul>
                 <li>Recreate Wetted Centerline and Islands.</li>
                 <li>Recreate Wetted Cross Sections.</li>
-                <li>Recreate (and clip) Channel Unit polygons.</li>
+                <li>Recreate (and clip) Channel Unit polygons to the Wetted Extent.</li>
                 <li>Recreate Stream Surface TIN, DEM, and Water Depth rasters.</li>
         </ul>
         <li>If you edit an existing Wetted Extent polygon:</li>
