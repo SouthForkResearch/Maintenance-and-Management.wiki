@@ -199,6 +199,7 @@ There are two options for repair:</li>
 <ul>
         <li>Usually this is because an operator accidentally designated the flow points incorrectly, and by simply renaming the "in" flow as "out", and vice versa, this is resolved.</li>
         <li>In some cases, this is not an error, in very flat survey sites. Recreate the Thalweg and this may resolve the issue.</li> 
+</ul>
 
 <p><strong>Affected Layers</strong></p>
 <ul>
@@ -256,13 +257,19 @@ There are two options for repair:</li>
 <h3>Thalweg</h3>
 <ul>
 	<li>Create if missing</li>
-	<li>Sometimes a message will appear in the Validate Data window that "thalweg was flipped during validation." Usually this error will correct itself.
+	<li>Sometimes an error message will appear in the Validate Data window that "thalweg was flipped during validation." Usually this error will correct itself if you move on.</li>
+</ul>
 
-</li>Thalweg </li>
-	<li>The Thalweg cannot pass outside the WaterExtent or off the WSEDEM.</li>
-Thalweg passes over a gap in the WaterExtent because of a Dam or a high spot in the DEM.
-If the Thalweg passes over a island you can edit the Thalweg so it goes around the island.
-If the WaterExtent has a gap because of a dam and you cannot move the line around it, you can add a small polygon over the area where the Thalweg crosses a gap surrounding the Thalweg line in both the WaterExtent and Bankfull features.This is a last resort only and should be discussed with your supervisor or CHaMP GIS support staff.
+<p><strong>When to Repair</strong></p>
+<ul>
+	<li>The Thalweg passes outside the WaterExtent or off the WSEDEM. This can happen if:</li>
+        <ul>
+                 <li>There is a sharp bend in the channel,</li>
+                 <li>It passes over an island, or</li>
+                 <li>It passes over a gap in the WaterExtent because of a Dam or a high spot in the DEM.</li>
+        </ul>
+        <li>If the reason is one the first two, you can edit the Thalweg so it falls inside the channel or goes around the island.</li>
+        <li>If the WaterExtent has a gap because of a dam and you cannot move the line around it, you can add a small polygon over the area where the Thalweg crosses the gap in both the WaterExtent and Bankfull features. This is a last resort only and should be discussed with your supervisor or CHaMP GIS support staff.</li>
 </ul>
 
 
