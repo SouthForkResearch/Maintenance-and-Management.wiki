@@ -256,7 +256,7 @@ There are two options for repair:</li>
 <p><strong>Recreating the Wetted Extent</strong></p>
 <ul>
         <li>If the Wetted Extent was obviously not created using the Slider tool (is snapped to the Edge of Water Points at each vertex, rather than following a smooth path shaped by the DEM) or would require more than a few edits to fall fully within the Bankfull polygon, recreate it.</li>
-		<ul>
+       		<ul>
 			<li>Rename Wetted Extent feature class to maintain the original crew interpretation.</li>
                         <li>Do this by first clearing the ToC using the "Unselect all layers in the tree below" option in the Layer Manager.</li>
 			<li>Rename the file by going to Add Data: Topography > TIN0001 > Stages > Wetted and changing "WExtent.shp" to "WExtent_orig.shp"</li>
@@ -267,17 +267,17 @@ There are two options for repair:</li>
          <li><strong>Caution!</strong> If you recreate the WaterExtent and it no longer extends the length of the DEM, delete the feature class you just created and rename WExtent_orig to WaterExtent. This is due to an insufficient number of left and right wetted edge of water points, which will not allow the Create Wetted Extent tool to work properly. Note this in the ReadME document and work with the original extent as best you can.</li>		
 </ul>
 
-<p><strong>Editing an Existing Wetted Extent</strong></p>
+<p><strong>Editing an Existing Wetted Extent/Bankfull Extent</strong></p>
 <ul>	
-        <li></li>
-	<li>Check both feature classes to make sure they are NOT multi-part features and explode them if necessary.</li>
+        <li>If the Wetted Extent appears to have been created with the Slider tool and looks good, you can also choose to keep it.</li></li>
+	<li>Check to make sure it is NOT a multi-part feature (one record for multiple polygons) and explode if necessary.</li>
 	<li>If after exploding, you get very small polygons outside the primary polygon. These may be artifacts of the survey point density and are not real. Based on your review of the DEM, you can remove them.</li>
-	<li>Check Attribute Table for the ExtentType field.</li>
+	<li>Check Attribute Table for the ExtentType field (this is added automatically if you recreate the Wetted Extent).</li>
 		<ul>
-			<li>Add field: ExtentType (Text, 10) to existing feature classes.</li>
-			<li>Add value Channel to the field for the primary channel. Leave any other records blank.</li>
+			<li>Add field: <strong>ExtentType</strong> (Text, 10) to existing feature classes.</li>
+			<li>Add value "Channel" to the field for the primary channel. Leave any other records (other polygons outside the main channel) blank.</li>
 		</ul>
-	<li>Edit the Bankfull feature so the WaterExtent is fully inside it.</li>
+	<li>If you receive the <strong>Error message</strong>: "One or more water extent polygons are not within a bankfull polygon," edit the Bankfull Extent feature minimally at the edges, until the Wetted Extent is fully inside it.</li>
 		<ul>
 			<li>Note: Surveys initially processed using CHaMP Toolbar version 6.0.19.0 or newer will not have this issue.</li>
 			<li>Once WaterExtent is fully within Bankfull, the error message will disappear from the Validate Data window.</li>
@@ -287,14 +287,15 @@ There are two options for repair:</li>
 
 <p><strong>Affected Layers</strong></p>
 <ul>
-        <li>If you recreate a Wetted Extent polygon:</li>
+        <li>If you recreate or edit the geometry of a Wetted Extent polygon:</li>
         <ul>
                 <li>Recreate Wetted Centerline and Islands.</li>
                 <li>Recreate Wetted Cross Sections.</li>
-                <li>Recreate (and clip) Channel Unit polygons to the Wetted Extent.</li>
+                <li>Recreate or reshape (and clip) Channel Unit polygons to the Wetted Extent.</li>
                 <li>Recreate Stream Surface TIN, DEM, and Water Depth rasters.</li>
         </ul>
-        <li>If you edit an existing Wetted Extent polygon:</li>
+</ul>
+
 
 <h4>Centerline/BankfullCL</h4>
 <ul>
