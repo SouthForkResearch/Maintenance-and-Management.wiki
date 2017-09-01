@@ -53,7 +53,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 	<li>In the dialog box that opens, use the drop down menu; Select <strong>Topographic Data</strong>.</li>
 	<li>Click on the <Strong>Blue Box with the White Arrow</strong> on the right side of the dialog box for the following:</li>
 		<ul>
-			<li><u>Topo.zip</u></li>
+			<li><strong>Topo.zip</strong></li>
 		</ul>
 	<li>This folder will go to your Downloads folder.</li>
         <li>From your <strong>Downloads</strong> folder, move the Topo.zip folder into the Visit ID folder for your visit and unzip.</li>
@@ -61,7 +61,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Open the Survey in Workflow Manager</h4>
 <ul>
-	<li>Open ArcGIS and select the Workflow Manager icon from the Toolbar, which will dock the Workflow Manager into your ArcMap document.</li>
+	<li>Open ArcGIS and select the <strong>Workflow Manager</strong> icon from the Toolbar, which will dock the Workflow Manager into your ArcMap document.</li>
         <li>Click "Open Existing" at the top of the Workflow Manager.</li>
 	<li>Navigate to the TopoData folder for your visit and select the <strong>project.rs.xml</strong> file inside.</li>	
         <li>This will load the survey into the Manager and you are ready to start repairing!</li>
@@ -79,8 +79,8 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <ul>
         <li>There are two ways to open data:</li>
         <ul>
-                 <li><strong>Add Data</strong></li>
-                 <li><strong>Survey Project Layer Manager</strong></li>
+                 <li>Add Data</li>
+                 <li>Survey Project Layer Manager</li>
         </ul>
         <li>When running processes through the <strong>Workflow Manager</strong>, the Toolbar automatically updates the visible layers in the Table of Contents (ToC) using the <strong>Survey Project Layer Manager</strong>. This adds the data to the map as a layer package with useful symbolization, which you will want as a helpful visualization when repairing most features.</li>
         <li><strong>Add Data</strong> simply adds the shapefile as a standard point, line, or polygon feature to the ToC. This should be used when you only need to do a simple repair, such as adding an attribute field.</li>
@@ -108,15 +108,23 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <p><strong>Recreating the DEM</strong></p>
 <ul>
-        <li>Run "Convert Topo TIN to DEM" and then "Detrend DEM" in the Workflow Manager.</li>
+        <li>Run "Convert Topo TIN to DEM" in the Workflow Manager.</li>
+        <li>Run "Detrend DEM" in the Workflow Manager.</li>
+        <li>Note: The tool is built to modify the DEM edges so that they fall on whole meters and then increase the size of the DEM by a buffer of 10 meters to capture any edge of water, bankfull, or top of bank Topo Points within the DEM.</li>
         <li><strong>If you receive a green check mark</strong> next to these tools in the Workflow Manager, re-open the Validate Data window and verify whether the edge of water points error has disappeared. If it has not, move on to "<u>Resolving Edge of Water Points Error</u>" below.</li>
         <li><strong>If you receive a red 'x'</strong> next to the tools in Workflow Manager, and the Validate Data window now displays the error message "The raster is required to be divisible with corner coordinates on whole metres and it is not” after recreating the DEM, you have two options:</li>
         <ul> 
-                  <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder. Reload the survey using the Workflow Manager. Instead of recreating the DEM, skip to the section "<u>Resolving Edge of Water Points Error</u>" below. </li>
+                  <li>Start over and skip the DEM recreation:</li>
+                  <ul>
+                            <li>This is a reasonable fix assuming there are only a small number of points (ie. 1-4) outside of the DEM and/or the points outside the raster are less than 20cm away from the DEM, so that you are not making any major modifications to the Topo Points.</li>
+                            <li>Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder.</li>
+                            <li>Reload the survey using the Workflow Manager. Instead of recreating the DEM, skip to the section "<u>Resolving Edge of Water Points Error</u>" below.</li>
+                  </ul>
                   <li>Recreate the DEM manually:</li>
                   <ul>
-                            <li>Close the document and reopen. Keep the CHaMP Topo Toolbar closed.</li>
-	                    <li>Go into the TopoData > TIN0001 folder and save the original DEM as “DEM_Orig”</li>
+                            <li>Close Close your ArcMap session, return to your Visit ID folder, delete the TopoData folder and unzip a new copy of the folder from the Topo.zip folder.</li>
+                            <li>Go into the TopoData > TIN0001 folder and save the original DEM as “DEM_Orig”</li>
+                            <li>Re-open ArcMap, keeping the CHaMP Topo Toolbar closed.</li>
                             <li>Open the TIN to Raster tool inside 3D Analyst Tools > Conversion > From TIN </li>
                             <li>Use the “tin” file inside the TIN0001 folder. Set the output as “DEM”.</li>
                             <li>Set Sampling Distance as “CELLSIZE 0.1”</li>
@@ -134,8 +142,8 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
         <li>If this message does not disappear once the DEM has been recreated, or you were not able to recreate the DEM, open the <strong>Survey Project layer Manager</strong> and select the DEM, Detrended DEM, Edge of Water Points, and Breaklines. Update the Table of Contents.
 There are two options for repair:</li>
         <ul>
-                 <li><strong>If the offending point(s) is less than 20 cm</strong> from the DEM, move it onto the DEM. You will also need to move any Breaklines that are snapped to the point and re-snap. If you have moved any Breakline vertices, run the "Update Z Values for Breakline Vertices" tool when you are finished editing the Edge of Water Points.</li></li>
-		<li><strong>If the offending point(s) is more than 20 cm</strong> from the DEM, copy it to a new feature class called EdgeofWater_Points_remove inside the SurveyData folder. Move on and complete all other repairs. Just before Publishing the Final Geodatabase, delete the points from the original EdgeofWater_points feature class.</li>
+                 <li><strong>If the offending point(s) is less than 20 cm</strong> from the DEM, move it onto the DEM. You will also need to move any Breaklines that are snapped to the point and re-snap (many times the points at the edge of the survey will not have any attached Breaklines). If you have moved any Breakline vertices, run the "Update Z Values for Breakline Vertices" tool when you are finished editing the Edge of Water Points.</li>
+		<li><strong>If the offending point(s) is more than 20 cm</strong> from the DEM, copy it to a new feature class called EdgeofWater_Points_remove inside the SurveyData folder. Move on and complete all other repairs. Just before Publishing the Final Geodatabase, delete the points from the original EdgeofWater_Points feature class.</li>
        </ul>
 </ul>	
 
@@ -186,9 +194,9 @@ There are two options for repair:</li>
         <ul>
                        <li>Thalweg</li>
         </ul> 
-        <li>In general, if a Topo Point is moved/edited</li>
+        <li>In general, if a Topo Point is majorly moved/edited</li>
         <ul>
-                       <li>All layers in Workflow Manager -- Topo Points are the underlying basis that informs the DEM creation and location of edge of water, etc. This is why Topo Points are never moved more than 20cm.</li>
+                       <li>All layers in Workflow Manager -- Topo Points are the underlying basis that informs the DEM creation and location of edge of water/channel features etc. This is why Topo Points are not usually moved more than 20cm or far enough to greatly change their Z-value (elevation value).</li>
                        <li>Breaklines  -- See "<u>Breaklines</u>" below.</li>
 	</ul>
 </ul>
@@ -201,7 +209,9 @@ There are two options for repair:</li>
         <li>Make sure Breakline vertices fell on original points. If they did, move the line until it snaps to the relocated point.</li>
         <li>Run the Update Z Values for Breakline Vertices tool.</li>
 </ul>
-<p><strong>In General</strong></p>
+<p><strong>Crossed Breaklines</strong></p>
+<u>
+        <li>This is rare and will likely be found/indicated with a validation error/warning.
         <li>Make sure hard Breaklines do not cross. If they do, either edit out a section or move the line and point. If Breaklines have crossed, you will need to remove any vertices created by ArcMap where the cross occurred.</li>
         <li>Run the Update Z Values for Breakline Vertices tool if you edit any Breaklines.</li>
 </ul>
@@ -225,7 +235,7 @@ There are two options for repair:</li>
 
 <h3>Channel Features</h3>
 
-<p>Features may now be reviewed or created in order using the Survey Manager (to view) and the Toolbar</p>
+<p>Now that Survey Features and Surfaces have been reviewed for accuracy, Channel Features may be reviewed or created in order using the Survey Manager (to view) and the Toolbar</p>
 
 <h4>WaterExtent/Bankfull Updates</h4>
 <ul>
