@@ -397,15 +397,35 @@ There are two options for repair:</li>
         </ul>
 </ul>
 
-<h4>Wetted Cross Sections</h4>
+<h3>Wetted Cross Sections</h3>
 <ul>
 	<li>Create if missing from geodatabase.</li>
-	<li>Review cross sections for ones that are not valid but should be.</li>
+        <li>Use the Selection tool to mark sections either "Valid" or "Invalid."</li>
+	<li>Review Cross Sections to verify that they meet the following criteria:</li>
 		<ul>
 			<li>Cross sections at the top and bottom should be perpendicular to the WaterExtent polygon.</li>
 			<li>Cross sections should span the whole channel. If a cross section spans less than the full channel because of the angle of the extent polygon, mark it as Invalid.</li>
 			<li>Cross sections should not parallel the Centerline because of bends in the Centerline. Mark as Invalid.</li>
+                        <li>Cross Sections that cross over 2 channels in the presence of an island should be marked Invalid (the tool usually captures most of these).</li>
+                        <li>Cross Sections with a large degree of overlap should be marked Invalid so that Cross Sections for the most part represent a unique area.</li>
+                        <li>Cross Sections that do not overall represent the main channel (ie. An arm of a side channel was partially surveyed but cut off by the survey extent edges) should be deleted.</li>
+
 		</ul>
+</ul>
+
+<h3>Channel Units</h3>
+<ul>
+        <li>Channel units should be reviewed for all surveys.</li>
+        <li>Use the Layer Manager to add the Channel Units, Channel Unit Markers, and Wetted Extent to the ToC.</li>
+</ul>
+
+<p><strong>Qualifying Channel Unit Polygons</strong></p>
+<ul>
+Channel Unit polygons should not overlap or have small gaps.
+Channel Unit polygons should start and stop based on the Channel Unit Markers.
+You will see a warning in the Validation window if overlapping occurs. The warning denotes which channel unit polygons overlap by number.
+The other 2 issues must be checked visually.
+Start Editing and repair.
 </ul>
 
 <h4>Stream Surfaces</h4>
