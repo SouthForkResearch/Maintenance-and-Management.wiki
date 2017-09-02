@@ -386,7 +386,7 @@ There are two options for repair:</li>
 
 <p><strong>Straighten Ends of Centerline</strong></p>
 <ul>
-        <li>In the case of either recreation, or editing an existing Centerline, the main edit needed is to straighten the Centerline at both the top and bottom of the survey, as naturally the Centerline can curve at the ends. This will help ensure that Cross Sections start perpendicular to the Centerline and main channel at each end, to capture the most data.</li>.
+        <li>In the case of either recreation, or editing an existing Centerline, the main edit needed is to straighten the Centerline at both the top and bottom of the survey, as naturally the Centerline can curve at the ends. This will help ensure that Cross Sections start perpendicular to the Centerline and main channel at each end, to capture the most data.</li>
 </ul>
 
 <p><strong>Affected Layers</strong></p>
@@ -397,49 +397,7 @@ There are two options for repair:</li>
         </ul>
 </ul>
 
-
-<hr>
-
-
-
-<h4>WaterExtent</h4>
-<ul>
-	<li>Create if missing from geodatabase.</li>
-</ul>
-
-<h4>WIslands</h4>
-<ul>
-	<li>Create if missing from geodatabase.</li>
-	<li>If WIslands are present or you created them, Review for correct Qualifying status.</li>
-		<ul>
-			<li>Add WaterExtent, EdgeofWater_Points and Centerline feature classes.</li>
-			<li>If <strong>mw</strong> points are present and there are not side channel lines in the Centerline feature class.</li>
-				<ul>
-					<li>Rerun the Created Wetted Centerline and Islands tool.</li>
-				</ul>
-			<li>If <strong>mw</strong> points are NOT present:</li>
-				<ul>
-					<li>Check champmonitoring.org on the Auxiliary Data tab in the Channel Unit table</li>
-						<ul>
-							<li>If field Segment Number contains a number greater than 1.</li>
-							<li>If field Segment Number for 2014 or newer visits contain a number greater than 1.</li>
-						</ul>
-					<li>Rerun the Created Wetted Centerline and Islands tool.</li>
-				</ul>
-		</ul>
-</ul>
-
-<h4>Centerline</h4>
-<ul>
-	<li>Create if missing from geodatabase.</li>
-	<li>Review Centerline to see if there are or should be Islands.</li>  
-	<li>Early years (2011 to 2013) likely do not have a Centerline with correct side channel centerlines.</li>
-	<li>Review Channel_Units on champmonitoring.org under Visit/Measurements/Auxiliary Data/MeasurementType/Channel Unit. If more than one Channel Segment is present, there should be multiple Centerlines. Recreate.</li>
-	<li>If Qualifying Islands are present, then re-create Centerline.</li>
-	<li>Straighten ends of newly created lines by removing vertices so Cross Sections in these areas be appropriate.</li>
-</ul>
-
-<h4>WettedXS</h4>
+<h4>Wetted Cross Sections</h4>
 <ul>
 	<li>Create if missing from geodatabase.</li>
 	<li>Review cross sections for ones that are not valid but should be.</li>
