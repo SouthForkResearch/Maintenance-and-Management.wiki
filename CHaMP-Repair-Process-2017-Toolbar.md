@@ -73,7 +73,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Validate Data</h4>	
 
-<p><strong>Validate Data</strong> is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking "Validate Data" under Finalize in the Workflow Manager. The window will also display the suggested resolution. Refresh this window as you repair by clicking the green "Recycle" symbol to check whether the issue has been repaired or whether a fix has generated a new issue.</p>
+<p><strong>Validate Data</strong> is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking "Validate Data" under Finalize in the Workflow Manager. The window will also display the suggested resolution. Refresh this window as you repair by clicking the green "Recycle" symbol to check whether the issue has been repaired or whether a fix has generated a new issue. Note that the <strong>Workflow Manager</strong> will also display the same symbols as the Validate Data for "Warning," "Missing," and "Error" next to the relevant tool.</p>
 
 <h4>Add Data vs. Survey Project Layer Manager</h4>
 <ul>
@@ -399,7 +399,7 @@ There are two options for repair:</li>
 
 <h3>Wetted Cross Sections</h3>
 <ul>
-	<li>Create if missing from geodatabase.</li>
+	<li>Create if missing from geodatabase or you recreated the Centerline and Islands.</li>
         <li>Use the Selection tool to mark sections either "Valid" or "Invalid."</li>
 	<li>Review Cross Sections to verify that they meet the following criteria:</li>
 		<ul>
@@ -415,6 +415,7 @@ There are two options for repair:</li>
 <h3>Channel Units</h3>
 <ul>
         <li>Channel units should be reviewed for all surveys.</li>
+        <li>You must resolve the messages: "Channel unit polygons extend outside the wetted extent main channel" and "Overlapping channel unit polygons encountered" if they are displayed in the Validate Data window, using the methods below.</li>
         <li>Use the Layer Manager to add the Channel Units, Channel Unit Markers, and Wetted Extent to the ToC.</li>
         <li>Use Add Data to add the Channel_Units and the Channel_Units_Field feature classes to the ToC (in Topography >
  TIN0001).</li>
@@ -447,7 +448,7 @@ There are two options for repair:</li>
  tool to clip to the Wetted Extent when complete.</li>
 </ul>
 
-<h3>Stream Surfaces (TIN, DEM, Water Depth)</h4>
+<h3>Stream Surfaces (TIN, DEM, Water Depth)</h3>
 <ul>
 	<li>Run this tool if at least one of the following is true:</li>
         <ul>
@@ -463,7 +464,7 @@ There are two options for repair:</li>
 
 <h3>Bankfull Extent</h3>
 <ul>
-	<li>Follows the same protocol as with Wetted Extent, except the polygon should follow the Topo Points labelled "bf" rather than the Edge of Water Points.</li>
+	<li>Follows the same protocol as above under "<u>Wetted Extent</u>", except the polygon should follow the Topo Points labelled "bf" rather than the Edge of Water Points.</li>
         <li>Recreate if it does not appear to have been created using the Slider tool.</li>
 </ul>
 
@@ -476,106 +477,51 @@ There are two options for repair:</li>
         </ul>
 </ul>
 
-<h3>BIslands</h3>
+<h3>Bankfull Centerline & Islands</h3>
 <ul>
 	<li>Create if missing from geodatabase.</li>
-	<li>If BIslands are present or you created them, Review for correct Qualifying status.</li>
-		<ul>
-			<li>Add WaterExtent, EdgeofWater_Points and BankfullCL feature classes.</li>
-			<li>If <strong>mw</strong> points are present and there are not side channel lines in the BankfullCL feature class.</li>
-				<ul>
-					<li>Rerun the Created Bankfull Centerline and Islands tool.</li>
-				</ul>
-			<li>If <strong>mw</strong> points are NOT present:</li>
-				<ul>
-					<li>Check champmonitoring.org on the Auxiliary Data tab in the Channel Unit table</li>
-						<ul>
-							<li>If field Segment Number contains a number greater than 1.</li>
-							<li>If field Segment Number for 2014 or newer visits contain a number greater than 1.</li>
-						</ul>
-					<li>Rerun the Created Bankfull Centerline and Islands tool.</li>
-				</ul>
-		</ul>
+	<li>Follow the same protocol as for "<u>Wetted Centerline & Islands</u>" when creating, recreating, or editing.</li>
 </ul>
 
-<h4>BankfullCL</h4>
+<p><strong>Affected Layers</strong></p>
 <ul>
-	<li>Create if missing from geodatabase.</li>
-	<li>Review BankfullCL to see if there are or should be Islands.</li>  
-	<li>Early years (2011 to 2013) likely do not have a BankfullCL with correct side channel centerlines.</li>
-	<li>Review Channel_Units on champmonitoring.org under Visit/Measurements/Auxiliary Data/MeasurementType/Channel Unit. If more than one Channel Segment is present, there should be multiple Bankfull Centerlines. Recreate.</li>
-	<li>If Qualifying Islands are present, then re-run BankfullCL.</li>
-	<li>Straighten ends of newly created lines by removing vertices so Cross Sections in these areas are appropriate.</li>
+        <li>If you regenerate the Islands and Centerline, or edit the geometry of the Centerline</li>
+        <ul>
+                 <li>Recreate the Bankfull Cross Sections</li>
+        </ul>
 </ul>
 
-<h4>BankfullXS</h4>
+<h2>Bankfull Cross Sections</h3>
 <ul>
-	<li>Create if features are missing from geodatabase.</li>
-	<li>Review cross sections for ones that are not valid but should be.</li>
-		<ul>
-			<li>Cross sections at the top and bottom should be perpendicular to the direction of the channel polygon.</li>
-			<li>Cross sections should span the whole channel. If a cross section spans less than the full channel because of the angle of the extent polygon, mark it as Invalid.</li>
-			<li>Cross sections should not parallel the channel because of bends it the centerline. Mark as invalid.</li>
-		</ul>
+	<li>Create if features are missing from geodatabase or you recreated the Centerline and Islands.</li>
+	<li>Follow the same protocol as for "<u>Wetted Cross Sections</u>".</li>
 </ul>
-<h4>Survey Evaluation rasters</h4>
+
+<h3>Survey Evaluation Rasters</h3>
 <ul>
-	<li>Run each tool in order.</li>
-	<li>Surveys conducted pre-2014 will not be able to run the Create 3D Point Quality Raster so skip that one.</li>
-	<li>Clean out the temporary workspace before running the Create Survey Error Raster tool.</li>
+	<li>Run each tool in order to create each raster.</li>
+	<li><strong>If you have a survey from 2011-2013</strong>, surveys conducted pre-2014 will not be able to run the Create 3D Point Quality Raster so skip that one.</li>
 </ul>
 
 <hr>
 
 <h3>Other Common Errors or Warnings based on Validate Data tool</h3>
 
-<h4>Thalweg</h4>
+<h4>Current Warnings to ignore. These cannot currently be repaired</h4>
 <ul>
-	<li>Thalweg passes over a gap in the WaterExtent because of a Dam or a high spot in the DEM.</li>
-	<li>If the Thalweg passes over a island you can edit the Thalweg so it goes around the island.</li>
-	<li>If the WaterExtent has a gap because of a dam and you cannot move the line around it, you can add a small polygon over the area where the 
-		Thalweg crosses a gap surrounding the Thalweg line in both the WaterExtent and Bankfull features.This is a last resort only and should be discussed with your supervisor or CHaMP GIS support staff.</li>
-</ul>
-
-<h4>Missing Breakline Topo Points</h4>
-<ul>
-	<li>If breaklines do not have points associated with them, follow the steps below.</li>
-	<li>Select the breaklines which do not have points.</li>
-	<li>Export them to a new features class: BreaklinesforPoints</li>
-	<li>Use the Feature Vertices to Points tool to Output Feature Class: 
-		<ul>
-			<li>Input Features: BreaklinesforPoints</li>
-			<li>Output Feature Class: Topo_Points_New</li>
-			<li>Point Type (optional: <strong>All</strong>.</li>
-		</ul>
-	<li>Append Topo_Points_New to Topo_Points.</li>
-</ul>
-
-<h4>Current Warnings to ignore. These cannot be currently repaired.</h4>
-<ul>
-	<li>Channel unit polygons extent outside the wetted extent main channel.</li>
 	<li>The Assoc3DPQ raster is missing. Only for pre-2014 surveys.</li>
 	<li>The desired number of bankfull points (20) has not been met.</li>
 </ul>
 
 <hr>
 
-<h3>Reload repaired data to champmonitoring.org</h3>
+<h3>Reload Repaired Survey Data</h3>
 <ul>
 	<li>Once the survey is repaired, Run the <strong>Publish Final Geodatabase</strong> tool.</li>
-	<li>Check <strong>Republish Survey</strong> option.</li>
-	<li>Make sure the most recent WSETIN file is selected to be zipped.</li>
-	<li>This will create a new zip file in the Topo folder.</li>
-	<li>Extract the zip file.</li>
-	<li>Compare the name of the Survey Geodatabase (not corrected) zip file matches <strong>EXACTLY</strong> with what is on champmonitoring.org. If it does not, the files will <strong>NOT</strong> load correctly.</li>
-	<li>If it does not, rename the survey geodatabase zip file to match what is on champmonitoring.org.</li>
-	<li>Select the four files in the folder and zip into a new file.</li>
-		<ul>
-			<li>publish.xml</li>
-			<li>Survey geodatabase zip file</li>
-			<li>TIN zip file</li>
-			<li>WSETIN zip file</li>
-		</ul>
-	<li>Upload new zip file to champmonitoring.org</li>
-	<li>In the <strong>Topographic Data</strong> dialog box, the Last Modified dates next to each of the 4 files you uploaded should change to the current date.</li>
-</ul>
+	<li>Go to the Geooptix Field Data Explorer website at https://broker.champmonitoring.org</li>
+        <li>Navigate to the correct Visit ID by navigating to the Watershed and Site ID.</li>
+        <li>Click on the Visit ID number.</li>
+        <li>Scroll down to "Upload" and use the drop-down menu to select "Topographic Data".</li>
+        <li>Click "Select Files" and navigate to the folder with your repaired TopoData folder in it.</li>
+        <li>Send the TopoData folder to a zipped folder. The zipped folder name should match whatever file name exists for the Topo Data folder currently found under Topographic Data for the Visit ID.</li>
+        <li>Once you select the zipped TopoData folder, finish the upload by clicking the green "Upload" button, and then the Progress bar should show when it has finished loading to the Field Data Explorer.</li>
