@@ -73,15 +73,15 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Validate Data</h4>	
 <ul>
-        <li><strong>Validate Data</strong> is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking "Validate Data" under Finalize in the Workflow Manager.</li>
-        <li>The window will also display the suggested resolution. Refresh this window as you repair by clicking the green "Recycle" symbol to check whether the issue has been repaired or whether a fix has generated a new issue.</li>
+        <li>Validate Data is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking "Validate Data" under Finalize in the Workflow Manager.</li>
         <li>The 3 types of issues displayed by the tool include:</li>
         <ul>
                  <li>Error (red 'x'): Must be repaired in order to republish survey.</li>
                  <li>Warning (yellow '!'): Does not need to be resolved in order to be republished, but should be reviewed and potentially repaired as outlined in the methods below.</li>
                  <li>Missing (blue '?'): The layer is missing from the TopoData folder.</li>
         </ul>
-        <li>Note that the <strong>Workflow Manager</strong> will also display the same symbols as the Validate Data window  next to the relevant tool.</li>
+        <li>The window will also display the suggested resolution. Refresh this window as you repair by clicking the green "Recycle" symbol to check whether the issue has been repaired or whether a fix has generated a new issue.</li>
+        <li>Note that the Workflow Manager will also display the same symbols as the Validate Data window  next to the relevant tool.</li>
 </ul>
 
 <h4>Add Data vs. Survey Project Layer Manager</h4>
@@ -91,10 +91,10 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
                  <li>Add Data</li>
                  <li>Survey Project Layer Manager</li>
         </ul>
-        <li>When running processes through the <strong>Workflow Manager</strong>, the Toolbar automatically updates the visible layers in the Table of Contents (ToC) using the <strong>Survey Project Layer Manager</strong>. This adds the data to the map as a layer package with useful symbolization, which you will want as a helpful visualization when repairing most features.</li>
-        <li><strong>Add Data</strong> simply adds the shapefile as a standard point, line, or polygon feature to the ToC. This should be used when you only need to do a simple repair, such as adding an attribute field.</li>
-        <li>To select what layers you see using the <strong>Survey Project Layer Manager</strong>, open this tool and check the box next to the relevant layer.</li>
-        <li>The tool will usually save these settings as you continue using the <strong>Workflow Manager</strong> to run processes, so if there are layers that continue to be added to the ToC when you no longer wish to view them, go back into the <strong>Survey Project Layer Manager</strong>, select "Unselect all layers in the tree below" and hit "Update Table of Contents" to clear out everything from the ToC.</li>
+        <li>When running processes through the Workflow Manager, the Toolbar automatically updates the visible layers in the Table of Contents (ToC) using the <strong>Survey Project Layer Manager</strong>. This adds the data to the map as a layer package with useful symbolization, which you will want as a helpful visualization when repairing most features.</li>
+        <li>Add Data simply adds the shapefile as a standard point, line, or polygon feature to the ToC. This should be used when you only need to do a simple repair, such as adding an attribute field.</li>
+        <li>To select what layers you see using the Survey Project Layer Manager, open this tool and check the box next to the relevant layer.</li>
+        <li>The tool will usually save these settings as you continue using the Workflow Manager to run processes, so if there are layers that continue to be added to the ToC when you no longer wish to view them, go back into the Survey Project Layer Manager, select "Unselect all layers in the tree below" and hit "Update Table of Contents" to clear out everything from the ToC.</li>
 </ul>
 
 <h4>Order of Repair and Dependencies</h4>	
@@ -148,7 +148,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <p><strong>Resolving Edge of Water Points Error</strong></p>        
 <ul>
-        <li>If this message does not disappear once the DEM has been recreated, or you were not able to recreate the DEM, open the <strong>Survey Project layer Manager</strong> and select the DEM, Detrended DEM, Edge of Water Points, and Breaklines. Update the Table of Contents.
+        <li>If this message does not disappear once the DEM has been recreated, or you were not able to recreate the DEM, open the Survey Project layer Manager and select the DEM, Detrended DEM, Edge of Water Points, and Breaklines. Update the Table of Contents.
 There are two options for repair:</li>
         <ul>
                  <li><strong>If the offending point(s) is less than 20 cm</strong> from the DEM, move it onto the DEM. You will also need to move any Breaklines that are snapped to the point and re-snap (many times the points at the edge of the survey will not have any attached Breaklines). If you have moved any Breakline vertices, run the "Update Z Values for Breakline Vertices" tool when you are finished editing the Edge of Water Points.</li>
@@ -184,7 +184,7 @@ There are two options for repair:</li>
         <li>Using the "lw" and "rw" designation, determine which end is the <strong>in</strong> flow (top of survey) and which end of the survey is the <strong>out</strong> flow (bottom of survey).</li>
         <li>Rename the two <strong>wg</strong> points closest to the top and the bottom of the survey, by changing the <strong>Code</strong> attribute value from "wg" to either "in" or "out".</li> 
         <li>The points should then change to be symbolized as stars instead of points.</li>
-        <li><strong>Recreate the Thalweg</strong> after this step, as the Thalweg should use the <strong>in</strong> and <strong>out</strong> points as endpoints.
+        <li>Recreate the Thalweg after this step, as the Thalweg should use the <strong>in</strong> and <strong>out</strong> points as endpoints.
 </ul>
 
 <p><strong>The "in" or "out" flow point does not exist inside the main channel extent polygon</p></strong>
@@ -361,14 +361,14 @@ There are two options for repair:</li>
         <li>The Centerline is calculated based on the presence or absence of islands, so the Islands must be created before the Centerline.</li>
         <li><strong>Qualifying Islands</strong></li>
         <ul>
-                <li>Surveys from 2014 and later: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify that only islands (not bars) are marked as Islands.
-                <li>Surveys before 2014: Crews did not distinguish islands and bars, so if any gaps exist in the Wetted Extent, you must go to champmonitoring.org or the CHaMP workbench to determine if there were islands.</li>
+                <li><strong>Surveys from 2014 and later</strong>: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify that only islands (not bars) are marked as Islands.
+                <li><strong>Surveys before 2014</strong>: Crews did not distinguish islands and bars, so if any gaps exist in the Wetted Extent, you must go to champmonitoring.org or the CHaMP workbench to determine if there were islands.</li>
                 <ul>
                            <li>From the CHaMP Workbench, you can select the Visit ID then right-click to view "Visit Properties."</li>
                            <li>Open the Tab "Channel Units."</li>
                            <li>Each Channel Unit (designated under "Unit Number") has a "Segment Number."
                            <li>A "Segment Number" value of '1' means there were no islands; a value of '2' would indicate that the unit was split into multiple segments due to the presence of an island.
-                           <li>Use this information to find any islands, if present. You can add the <strong>Channel Units</strong> and <strong>Channel Unit Markers</strong> to the ToC if you are having difficulty locating which gap in the Extent polygon is a qualifying island.</li>
+                           <li>Use this information to find any islands, if present. You can add the Channel Units and Channel Unit Markers to the ToC if you are having difficulty locating which gap in the Extent polygon is a qualifying island.</li>
                 </ul>
         </ul>
         <li><strong>Correct Centerline</strong></li>
@@ -529,7 +529,7 @@ There are two options for repair:</li>
 <h3>Reload Repaired Survey Data</h3>
 <ul>
 	<li>Once the survey is repaired, Run the <strong>Publish Final Geodatabase</strong> tool.</li>
-	<li>Go to the Geooptix Field Data Explorer website at:</li>
+	<li>Go to the <strong>Geooptix Field Data Explorer</strong> website at:</li>
         <ul>
                  <li>https://broker.champmonitoring.org</li>
         </ul>
