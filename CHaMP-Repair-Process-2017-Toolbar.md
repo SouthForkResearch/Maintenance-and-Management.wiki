@@ -359,6 +359,7 @@ There are two options for repair:</li>
 <p><strong>Verify Qualifying Islands and a Correct Centerline</strong></p>
 <ul>
         <li>The Centerline is calculated based on the presence or absence of islands, so the Islands must be created before the Centerline.</li>
+        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline features.</li>
         <li><strong>Qualifying Islands</strong></li>
         <ul>
                 <li><strong>Surveys from 2014 and later</strong>: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify that only islands (not bars) are marked as Islands.
@@ -376,7 +377,6 @@ There are two options for repair:</li>
                 <li>If islands are present, Centerlines should have blue side channel line segments that loop around any qualifying islands, in addition to a red main channel segment that follows the middle of the main channel. If they are missing when they should be present, recreate the Centerline.</li>
                 <li>Another issue that is less apparent is that old versions of the tool route Centerlines around small gaps in the Wetted Extent polygon. Unless a small gap constitutes an island, Centerlines should cross over them or ignore their presence.</li>
         </ul>
-        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline features.</li>
 </ul>
 
 <p><strong>Editing Existing Islands and Centerlines</strong></p>
