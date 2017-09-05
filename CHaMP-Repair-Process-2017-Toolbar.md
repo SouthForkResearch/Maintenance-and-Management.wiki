@@ -354,12 +354,12 @@ There are two options for repair:</li>
 <h3>Wetted Centerline & Islands</h3>
 <ul>
         <li>Open the Survey Project Layer Manager and add (if present) Edge of Water Points, Wetted Centerline, Wetted Extent, and Wetted Extent Islands to the Table of Contents.</li>
+        <li>The Centerline is calculated based on the presence or absence of islands, so the Islands must be created before the Centerline.</li>
+        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline features.</li>
 </ul>
 
 <p><strong>Verify Qualifying Islands and a Correct Centerline</strong></p>
 <ul>
-        <li>The Centerline is calculated based on the presence or absence of islands, so the Islands must be created before the Centerline.</li>
-        <li>If either the Islands layer or Centerline layer do not meet all of the criteria above and you need to recreate either feature, run the tool to regenerate both Islands and Centerline features.</li>
         <li><strong>Qualifying Islands</strong></li>
         <ul>
                 <li><strong>Surveys from 2014 and later</strong>: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify that only islands (not bars) are marked as Islands.
