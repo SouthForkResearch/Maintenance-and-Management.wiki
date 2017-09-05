@@ -73,8 +73,8 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Validate Data</h4>	
 <ul>
-        <li>Validate Data is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking "Validate Data" under Finalize in the Workflow Manager.</li>
-        <li>The 3 types of issues displayed by the tool include:</li>
+        <li><strong>Validate Data</strong> is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking "Validate Data" under Finalize in the Workflow Manager.</li>
+        <li><strong>The 3 types of issues displayed by the tool include:</strong></li>
         <ul>
                  <li>Error (red 'x'): Must be repaired in order to republish survey.</li>
                  <li>Warning (yellow '!'): Does not need to be resolved in order to be republished, but should be reviewed and potentially repaired as outlined in the methods below.</li>
@@ -92,7 +92,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
                  <li>Survey Project Layer Manager</li>
         </ul>
         <li>When running processes through the Workflow Manager, the Toolbar automatically updates the visible layers in the Table of Contents (ToC) using the <strong>Survey Project Layer Manager</strong>. This adds the data to the map as a layer package with useful symbolization, which you will want as a helpful visualization when repairing most features.</li>
-        <li>Add Data simply adds the shapefile as a standard point, line, or polygon feature to the ToC. This should be used when you only need to do a simple repair, such as adding an attribute field.</li>
+        <li><strong>Add Data</strong> simply adds the shapefile as a standard point, line, or polygon feature to the ToC. This should be used when you only need to do a simple repair, such as adding an attribute field.</li>
         <li>To select what layers you see using the Survey Project Layer Manager, open this tool and check the box next to the relevant layer.</li>
         <li>The tool will usually save these settings as you continue using the Workflow Manager to run processes, so if there are layers that continue to be added to the ToC when you no longer wish to view them, go back into the Survey Project Layer Manager, select "Unselect all layers in the tree below" and hit "Update Table of Contents" to clear out everything from the ToC.</li>
 </ul>
@@ -179,12 +179,12 @@ There are two options for repair:</li>
 
 <p><strong>Incorrect number of "in" or "out" flow points</strong></p>
 <ul>
-	<li>This is typically due to there not being a designated <strong>in</strong> and <strong>out</strong> point in the Topo Points layer.</li>
+	<li>This is typically due to there not being a designated "in" and "out" point in the Topo Points layer.</li>
         <li>Using the Layer Manager, add Topo Points, Edge of Water Points, and Wetted Extent to the ToC.</li>
-        <li>Using the "lw" and "rw" designation, determine which end is the <strong>in</strong> flow (top of survey) and which end of the survey is the <strong>out</strong> flow (bottom of survey).</li>
-        <li>Rename the two <strong>wg</strong> points closest to the top and the bottom of the survey, by changing the <strong>Code</strong> attribute value from "wg" to either "in" or "out".</li> 
+        <li>Using the "lw" and "rw" designation, determine which end is the "in" flow (top of survey) and which end of the survey is the "out" flow (bottom of survey).</li>
+        <li>Rename the two "wg" points closest to the top and the bottom of the survey, by changing the <strong>Code</strong> attribute value from "wg" to either "in" or "out".</li> 
         <li>The points should then change to be symbolized as stars instead of points.</li>
-        <li>Recreate the Thalweg after this step, as the Thalweg should use the <strong>in</strong> and <strong>out</strong> points as endpoints.
+        <li>Recreate the Thalweg after this step, as the Thalweg should use the "in" and "out" points as endpoints.
 </ul>
 
 <p><strong>The "in" or "out" flow point does not exist inside the main channel extent polygon</p></strong>
@@ -212,7 +212,7 @@ There are two options for repair:</li>
 
 <p><strong>Affected Layers</strong></p>
 <ul>
-        <li>If <strong>in</strong>/<strong>out</strong> points are designated/moved</li>
+        <li>If "in"/"out" points are designated/moved</li>
         <ul>
                        <li>Thalweg</li>
         </ul> 
