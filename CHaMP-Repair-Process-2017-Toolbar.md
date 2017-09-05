@@ -451,7 +451,7 @@ There are two options for repair:</li>
 
 <p><strong>Editing Existing Channel Units</strong></p>
 <ul>
-        <li>If the channel unit polygons only need a small amount of editing and are mostly clipped to the Wetted Extent polygons, as in the case of overlapping channel units, editing can be done by hand.</li>
+        <li>If the channel unit polygons only need a small amount of editing and are mostly clipped to the Wetted Extent, as in the case of overlapping channel units, editing can be done by hand.</li>
         <li>If the fields Tier1, Tier2, GS_GT256, GS_65_255, GS_17_64, GS_3_16, GS_006_2, GS_LT006 are not present in the Channel_Units_Field feature class, they must be added manually. The Verify and Clip tool will not work without these fields added.</li>
         <li>The polygons can be re-shaped and re-clipped by opening an Editor session (verify it is for the Channel_Units_Field feature class with the added fields listed above) and using the Reshape Feature Tool to edit the polygon(s) until outside the Wetted Extent or snapped to it. Run the <strong>Verify and Clip Channel Units</strong>
  tool to clip to the Wetted Extent when complete.</li>
