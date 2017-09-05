@@ -381,7 +381,7 @@ There are two options for repair:</li>
 
 <p><strong>Editing Existing Islands and Centerlines</strong></p>
 <ul>
-        <li>The fastest way to ensure the Islands and Centerline layer meets the necessary criteria is to simply recreate both features after verifying whether there are any qualifying islands. However, if there is no need to recreate the features, and you wish to keep the original features, the only check is to ensure they have the following attribute fields.</li>
+        <li>The fastest way to ensure the Islands and Centerline layers meet the necessary criteria is to simply recreate both features after verifying whether there are any qualifying islands. However, if there is no need to recreate the features, and you wish to keep the original features, the only check is to ensure they have the following attribute fields.</li>
         <li><strong>Centerline</strong></li>
         <ul>
                 <li>Open Attribute Table and check for the field: Channel.</li>
