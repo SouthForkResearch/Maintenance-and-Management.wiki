@@ -283,6 +283,7 @@ There are two options for repair:</li>
 	<li>Create if missing</li>
 	<li>Sometimes an error message will appear in the Validate Data window that "thalweg was flipped during validation." Usually this error will correct itself if you move on.</li>
         <li>The red vertex (point) on the Thalweg line should be on the in point. If this is not the case, contact GIS Support staff.</li>
+        <li>If you receive the message: "The start of the thalweg is more than the allowed horizontal distance from the inflow topo point," this should resolve itself if you recreate the Thalweg.</li>
 </ul>
 
 <p><strong>When to Repair</strong></p>
