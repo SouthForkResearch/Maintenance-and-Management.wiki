@@ -6,7 +6,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h3>Introduction</h3>
 
-<p>As the CHaMP project grows, updates to the data requirements necessitate changes to the tools. Previous surveys need to be brought up to current standards in order to facilitate metrics generation and continued use. The repairs listed below will bring the CHaMP survey up to the standards of the 2017 CHaMP toolbar version 7.0.20.0 and the latest Topo Metric Engine. The repair process below is ordered to facilitate ease and lessen the chance of encountering errors. Please make sure you have the latest version of the CHaMP toolbar. Also, you should create a ReadME Text document listing the repairs you performed for each survey. Please note that these instructions assume a familiarity with ArcGIS and its included Toolboxes.</p>
+<p>As the CHaMP project grows, updates to the data requirements necessitate changes to the tools. Previous surveys need to be brought up to current standards in order to facilitate metrics generation and continued use. The repairs listed below will bring the CHaMP survey up to the standards of the 2017 CHaMP toolbar version 7.0.20.0 and the latest Topo Metric Engine. This version of the toolbar is the first to be compatible with open source shapefile data, and survey data will now be stored and repaired within a standard Topo Data folder rather than using a survey geodatabase. The repair process below is ordered to facilitate ease and lessen the chance of encountering errors. Also, you should create a ReadME Text document listing the repairs you performed for each survey. Please note that these instructions assume a familiarity with ArcGIS and its included Toolboxes.</p>
 
 <h3>Getting CHaMP Data to Repair</h3>
 
