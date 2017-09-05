@@ -6,7 +6,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h3>Introduction</h3>
 
-<p>As the CHaMP project grows, updates to the data requirements necessitate changes to the tools. Previous surveys need to be brought up to current standards in order to facilitate metrics generation and continued use. The repairs listed below will bring the CHaMP survey up to the standards of the 2017 CHaMP toolbar version 7.0.20.0 and Topo Metric Engine version 5.0.18.0. The repair process below is ordered to facilitate ease and lessen the chance of encountering errors. Please make sure you have the latest version of the CHaMP toolbar. Also, you should create a ReadME Text document listing the repairs you performed for each survey. Please note that these instructions assume a familiarity with ArcGIS and its included Toolboxes.</p>
+<p>As the CHaMP project grows, updates to the data requirements necessitate changes to the tools. Previous surveys need to be brought up to current standards in order to facilitate metrics generation and continued use. The repairs listed below will bring the CHaMP survey up to the standards of the 2017 CHaMP toolbar version 7.0.20.0 and the latest Topo Metric Engine. The repair process below is ordered to facilitate ease and lessen the chance of encountering errors. Please make sure you have the latest version of the CHaMP toolbar. Also, you should create a ReadME Text document listing the repairs you performed for each survey. Please note that these instructions assume a familiarity with ArcGIS and its included Toolboxes.</p>
 
 <h3>Getting CHaMP Data to Repair</h3>
 
@@ -409,7 +409,6 @@ There are two options for repair:</li>
                         <li>Cross Sections that cross over 2 channels in the presence of an island should be marked Invalid (the tool usually captures most of these).</li>
                         <li>Cross Sections with a large degree of overlap should be marked Invalid so that Cross Sections for the most part represent a unique area.</li>
                         <li>Cross Sections that do not overall represent the main channel (ie. An arm of a side channel was partially surveyed but cut off by the survey extent edges) should be deleted.</li>
-
 		</ul>
 </ul>
 
