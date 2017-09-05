@@ -491,7 +491,7 @@ There are two options for repair:</li>
         </ul>
 </ul>
 
-<h2>Bankfull Cross Sections</h3>
+<h3>Bankfull Cross Sections</h3>
 <ul>
 	<li>Create if features are missing from geodatabase or you recreated the Centerline and Islands.</li>
 	<li>Follow the same protocol as for "<u>Wetted Cross Sections</u>".</li>
