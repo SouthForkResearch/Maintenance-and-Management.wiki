@@ -72,8 +72,17 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <h3>Notes on Repairing Surveys</h3></h3>
 
 <h4>Validate Data</h4>	
-
-<p><strong>Validate Data</strong> is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking "Validate Data" under Finalize in the Workflow Manager. The window will also display the suggested resolution. Refresh this window as you repair by clicking the green "Recycle" symbol to check whether the issue has been repaired or whether a fix has generated a new issue. Note that the <strong>Workflow Manager</strong> will also display the same symbols as the Validate Data for "Warning," "Missing," and "Error" next to the relevant tool.</p>
+<ul>
+        <li><strong>Validate Data</strong> is the guide to finding the necessary repairs. Necessary repairs will be displayed in the Validate Data window, which you can open by double-clicking "Validate Data" under Finalize in the Workflow Manager.</li>
+        <li>The window will also display the suggested resolution. Refresh this window as you repair by clicking the green "Recycle" symbol to check whether the issue has been repaired or whether a fix has generated a new issue.</li>
+        <li>The 3 types of issues displayed by the tool include:</li>
+        <ul>
+                 <li>Error (red 'x'): Must be repaired in order to republish survey.</li>
+                 <li>Warning (yellow '!'): Does not need to be resolved in order to be republished, but should be reviewed and potentially repaired as outlined in the methods below.</li>
+                 <li>Missing (blue '?'): The layer is missing from the TopoData folder.</li>
+        </ul>
+        <li>Note that the <strong>Workflow Manager</strong> will also display the same symbols as the Validate Data window  next to the relevant tool.</li>
+</ul>
 
 <h4>Add Data vs. Survey Project Layer Manager</h4>
 <ul>
