@@ -502,13 +502,13 @@ There are two options for repair:</li>
 
 <h3>Bankfull Cross Sections</h3>
 <ul>
-	<li>Create if features are missing from geodatabase or you recreated the Centerline and Islands.</li>
+	<li>Create if feature is missing from geodatabase or you recreated the Centerline and Islands.</li>
 	<li>Follow the same protocol as for "<u>Wetted Cross Sections</u>".</li>
 </ul>
 
 <h3>Survey Evaluation Rasters</h3>
 <ul>
-	<li>Run each tool in order to create each raster.</li>
+	<li>Run each tool in order to create the rasters.</li>
 	<li><strong>If you have a survey from 2011-2013</strong>, surveys conducted pre-2014 will not be able to run the Create 3D Point Quality Raster so skip that one.</li>
 </ul>
 
