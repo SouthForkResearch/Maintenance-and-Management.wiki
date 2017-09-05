@@ -99,7 +99,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Order of Repair and Dependencies</h4>	
 
-<p>The following is the suggested order for repair. Generally, you should follow the order of operations outlined in the Workflow Manager. However, some fixes may affect other files in the data and require recreation or editing of related features. This document will attempt to provide an outline of which features are dependent on or affected by other features.</p>
+<p>The following is the suggested order for repair. Generally, you should follow the order of operations outlined in the Workflow Manager. However, some fixes may affect other files in the data and require recreation or editing of related features. This document will attempt to provide an outline of which features are dependent on or affected by other features. This will be noted in an "<u>Affected Layers</u>" section for each layer.</p>
 
 <hr>
 
