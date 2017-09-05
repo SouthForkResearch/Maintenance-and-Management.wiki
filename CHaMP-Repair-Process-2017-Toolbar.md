@@ -174,7 +174,7 @@ There are two options for repair:</li>
 <ul>
         <li>You receive the message that there is an incorrect number of "in" or "out" flow points.</li>
         <li>You receive the message that the "in" or "out" flow point does not exist inside the main channel extent polygon, DEM, or Water Depth raster.</li>
-        <li>You receive the message that the "in" flow is at a lower elevation that the "out" flow. 
+        <li>You receive the message that the "in" flow is at a lower elevation that the "out" flow.</li> 
 </ul>
 
 <p><strong>Incorrect number of "in" or "out" flow points</strong></p>
@@ -284,6 +284,7 @@ There are two options for repair:</li>
 	<li>Sometimes an error message will appear in the Validate Data window that "thalweg was flipped during validation." Usually this error will correct itself if you move on.</li>
         <li>The red vertex (point) on the Thalweg line should be on the in point. If this is not the case, contact GIS Support staff.</li>
         <li>If you receive the message: "The start of the thalweg is more than the allowed horizontal distance from the inflow topo point," this should resolve itself if you recreate the Thalweg.</li>
+        <li>If you receive the message: "The elevation at start of Thalweg is not the required elevation," and you have already verified that the "in" and "out" flow Topo Points are designated and on the correct ends of the survey extent, recreate the Thalweg.</li>
 </ul>
 
 <p><strong>When to Repair</strong></p>
