@@ -56,7 +56,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 			<li><strong>Topo.zip</strong></li>
 		</ul>
 	<li>This folder will go to your Downloads folder.</li>
-        <li>From your <strong>Downloads</strong> folder, move the Topo.zip folder into the Visit ID folder for your visit and unzip.</li>
+        <li>From your <strong>Downloads</strong> folder, move the Topo.zip folder into the Visit ID folder for your visit and unzip. Keep a copy of the zipped folder in case you need to obtain an original file later.</li>
 </ul>
 
 <h4>Open the Survey in Workflow Manager</h4>
@@ -416,31 +416,67 @@ There are two options for repair:</li>
 <ul>
         <li>Channel units should be reviewed for all surveys.</li>
         <li>Use the Layer Manager to add the Channel Units, Channel Unit Markers, and Wetted Extent to the ToC.</li>
+        <li>Use Add Data to add the Channel_Units and the Channel_Units_Field feature classes to the ToC (in Topography >
+ TIN0001).</li>
 </ul>
 
 <p><strong>Qualifying Channel Unit Polygons</strong></p>
 <ul>
-Channel Unit polygons should not overlap or have small gaps.
-Channel Unit polygons should start and stop based on the Channel Unit Markers.
-You will see a warning in the Validation window if overlapping occurs. The warning denotes which channel unit polygons overlap by number.
-The other 2 issues must be checked visually.
-Start Editing and repair.
+        <li>Channel Unit polygons should not overlap.</li>
+        <li>Channel Unit polygons should not have small gaps.</li>
+        <li>Channel Unit polygons should start and stop based on the Channel Unit Markers, and have vertices snapped to the markers.</li>
+        <li>You will see a warning in the Validation window if overlapping occurs. The warning denotes which channel unit polygons overlap by number. The other 2 issues must be checked visually and repaired in an Editor session.</li>
 </ul>
 
-<h4>Stream Surfaces</h4>
+<p><strong>Recreating Channel Units</strong></p>
 <ul>
-	<li>Run Create Stream Surface tool if Water Depth raster is missing.</li>
-	<li>You will need to run this tool if you have recreated the DEM.</li>
+        <li>In most cases, this is the easiest way to repair channel unit polygons that need major reshaping to fit a new Wetted Extent or were not clipped to the original Wetted Extent.</li>
+        <li>If the fields Tier1, Tier2, GS_GT256, GS_65_255, GS_17_64, GS_3_16, GS_006_2, GS_LT006 are not present in the Channel_Units_Field feature class, they must either be added manually or will be automatically added in the Channel_Units_Field is recreated from the Channel_Units feature class. The Verify and Clip tool will not work without these fields added.</li>
+        <li>To recreate the channel unit polygons, you must remove the original Channel Units, Channel_Units, and Channel_Units_Field from the ToC first.</li>
+        <li>Run <strong>Digitize Channel Unit Polygons</strong> tool and check the box next to "Create new channel unit feature class".</li>
+        <li>If the Channel Units Field layer shows that there are already channel unit polygons, double-click on the layer, go to the Source tab, and change the source to the newly generated Channel_Units_Field feature class, using "Set Data Source" if it is set to Channel_Units (this is a bug in the tool that is currently being repaired).</li>
+        <li>Now you can use Editor and the Create Features editing window to easily create new color-coded channel unit polygons. Remember to snap to channel unit markers and to pull the polygons outside the Wetted Extent polygon.</li>
+        <li>When you are finished, close the Editor session and run the <strong>Verify and Clip Channel Units</strong> tool to clip the polygons to the Wetted Extent.</li>
+</ul>
+
+<p><strong>Editing Existing Channel Units</strong></p>
+<ul>
+        <li>If the channel unit polygons only need a small amount of editing and are mostly clipped to the Wetted Extent polygons, as in the case of overlapping channel units, editing can be done by hand.</li>
+        <li>If the fields Tier1, Tier2, GS_GT256, GS_65_255, GS_17_64, GS_3_16, GS_006_2, GS_LT006 are not present in the Channel_Units_Field feature class, they must be added manually. The Verify and Clip tool will not work without these fields added.</li>
+        <li>The polygons can be re-shaped and re-clipped by opening an Editor session (verify it is for the Channel_Units_Field feature class with the added fields listed above) and using the Reshape Feature Tool to edit the polygon(s) until outside the Wetted Extent or snapped to it. Run the <strong>Verify and Clip Channel Units</strong>
+ tool to clip to the Wetted Extent when complete.</li>
+</ul>
+
+<h3>Stream Surfaces (TIN, DEM, Water Depth)</h4>
+<ul>
+	<li>Run this tool if at least one of the following is true:</li>
+        <ul>
+                <li>Water Depth raster is missing.</li>
+	        <li>You recreated the DEM.</li>
+                <li>You recreated the Wetted Extent.</li>
+                <li>Any of these features are missing (verify in Validate Data or Layer Manager).</li>
+        </ul>
 	<li>If you receive and error while trying to run this tool, please contact CHaMP GIS support staff.</li>
+        <li>These can each be QC-ed by checking that the color schema makes sense and that there are no “peaks” in the TIN.</li>
+        <li>If you run into a survey that has a disconnected Water_Depth raster, these are labeled Broken and can't be fixed at this time.</li>
 </ul>
 
-<h4>Bankfull Extents</h4>
+<h3>Bankfull Extent</h3>
 <ul>
-	<li>Create if missing from geodatabase.</li>
-	<li>Edit as needed.</li>
+	<li>Follows the same protocol as with Wetted Extent, except the polygon should follow the Topo Points labelled "bf" rather than the Edge of Water Points.</li>
+        <li>Recreate if it does not appear to have been created using the Slider tool.</li>
 </ul>
 
-<h4>BIslands</h4>
+<p><strong>Affected Layers</strong></p>
+<ul>
+        <li>If you recreate or edit the geometry of a Bankfull polygon:</li>
+        <ul>
+                <li>Recreate Bankfull Centerline and Islands.</li>
+                <li>Recreate Bankfull Cross Sections.</li>
+        </ul>
+</ul>
+
+<h3>BIslands</h3>
 <ul>
 	<li>Create if missing from geodatabase.</li>
 	<li>If BIslands are present or you created them, Review for correct Qualifying status.</li>
