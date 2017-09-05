@@ -466,9 +466,9 @@ There are two options for repair:</li>
                 <li>You recreated the Wetted Extent.</li>
                 <li>Any of these features are missing (verify in Validate Data or Layer Manager).</li>
         </ul>
-	<li>If you receive and error while trying to run this tool, please contact CHaMP GIS support staff.</li>
+	<li>If you receive an error while trying to run this tool, please contact CHaMP GIS support staff.</li>
         <li>These can each be QC-ed by checking that the color schema makes sense and that there are no “peaks” in the TIN.</li>
-        <li>If you run into a survey that has a disconnected Water_Depth raster, these are labeled Broken and can't be fixed at this time.</li>
+        <li>If you run into a survey that has a disconnected Water Depth raster, these are labeled Broken and can't be fixed at this time.</li>
 </ul>
 
 <h3>Bankfull Extent</h3>
