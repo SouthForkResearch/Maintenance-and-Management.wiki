@@ -477,6 +477,7 @@ There are two options for repair:</li>
 <ul>
 	<li>Follows the same protocol as above under "<u>Wetted Extent</u>", except the polygon should follow the Topo Points labelled "bf" rather than the Edge of Water Points.</li>
         <li>Recreate if it does not appear to have been created using the Slider tool.</li>
+        <li>Recreate if you recreated the Wetted Extent.</li>
 </ul>
 
 <p><strong>Affected Layers</strong></p>
