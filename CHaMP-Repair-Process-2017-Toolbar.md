@@ -196,12 +196,12 @@ There are two options for repair:</li>
 			<li>Water Depth raster</li>
 		</ul>
         <li>Add the Topo Points, Wetted Extent, DEM, and Water Depth to the ToC using the Layer Manager.</li>
-	<li>If the points do not fall within these polygons/rasters, see if you can edit the WaterExtent minimally to get the Topo Point(s) inside.</li>
+	<li>If the points do not fall within these polygons/rasters, try recreating the Wetted Extent polygon using the slider tool (see the section "<u>Wetted Extent</u>" below on how).</li>
         <li>First, save the original WExtent polygon.</li>
         <li>Remove the layers from the ToC using the "Unselect all layers in the tree below" option in the Layer Manager.</li>
         <li>Make a copy and rename the original file by going to ArcCatalog: Topography > TIN0001 > Stages > Wetted. Make a copy of "WExtent.shp" as "WExtent_orig.shp"</li>
-        <li>Edit and save the new Wetted Extent polygon.</li>
-        <li>Then recreate the DEM. Recreate the Stream Surface (Water Depth) rasters later as you go through the workflow in the "<u>Channel Features</u>" section below.</li>
+        <li>After recreating the Wetted Extent polygon with the Slider tool, if the error is still not resolved, see if the polygon can be edited minimally at the edges to include the point. Edit and save this new Wetted Extent polygon.</li>
+        <li>Last, recreate the DEM (see the section "<u>Recreate the DEM</u>" below). Recreate the Stream Surface (Water Depth) rasters later as you go through the workflow in the "<u>Channel Features</u>" section below.</li>
 </ul>
 
 <p><strong>The "in" flow is at a lower elevation that the "out" flow. </p></strong>
