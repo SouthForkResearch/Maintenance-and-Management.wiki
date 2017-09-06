@@ -316,7 +316,7 @@ There are two options for repair:</li>
                         <li>Run the Create Wetted Extent tool.</li>
                         <li>Edit using the Slider tool to find an average water height that most aligns to the Edge of Water Points. Save the polygon using the tool.</li>
                </ul>
-         <li>After creating the polygon, if there are small polygons of water disconnected from the main channel, those can be removed using an Editor session. The Wetted Extent should consist of only one polygon.</li>
+         <li>After creating the polygon, if there are small polygons "islands" of water disconnected from the main channel, those can be removed using an Editor session. The Wetted Extent should consist of only one polygon.</li>
          <li>Remove any tiny triangles in either the Water or Bankfull Extent features using the Editor. These tiny donuts are not real and are usually less than 10 cm across.</li>
          <li><strong>Caution!</strong> If you recreate the WaterExtent and it no longer extends the length of the DEM, delete the feature class you just created and rename WExtent_orig to WaterExtent. This is due to an insufficient number of left and right wetted edge of water points, which will not allow the Create Wetted Extent tool to work properly. Note this in the ReadME document and work with the original extent as best you can.</li>		
 </ul>
