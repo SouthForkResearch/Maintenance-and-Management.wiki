@@ -294,7 +294,7 @@ There are two options for repair:</li>
 		</ul>
 </ul>
 
-<h4>Stream Features</h4>
+<h3>Stream Features</h3>
 <ul>
 	<li>If Stream_Features feature class is not present, add from a newer visit for the same site and remove any records.</li>
 	<li>If Stream_Features feature class is present.</li>
