@@ -67,8 +67,8 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 <ul>
         <li>Habitat_Units feature class should be called "Channel_Units"</li>
         <ul>
-                 <li>Using Add Data or ArcCatalog, inside the TopoData > Topography > TIN0001 folder, check for Channel_Units.</li>
-                 <li>If it is called Habitat_Units, change the name of the shapefile.<li>
+                 <li>Inside the TopoData > Topography > TIN0001 folder, check for Channel_Units.</li>
+                 <li>If it is called Habitat_Units, change the name of the shapefile.</li>
         </ul>
         <li>Check for the feature class "Breaklines"</li>
         <ul>
@@ -77,7 +77,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
                  <li>Add field <strong>LineType</strong> (Text, 4)</li>
                  <li>Populate LineType field with "HARD"</li>
                  <li>Append Soft_Breaklines to Breaklines feature class.</li>
-                 <li>Populate LineType field with "SOFT", where field value is null.</li>
+                 <li>Populate LineType field with "SOFT" where field value is null.</li>
         </ul>
 </ul>
 
