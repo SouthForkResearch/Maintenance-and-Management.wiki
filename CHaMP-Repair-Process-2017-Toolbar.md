@@ -294,6 +294,39 @@ There are two options for repair:</li>
 		</ul>
 </ul>
 
+<h4>Stream Features</h4>
+<ul>
+	<li>If Stream_Features feature class is not present, add from a newer visit for the same site and remove any records.</li>
+	<li>If Stream_Features feature class is present.</li>
+		<ul>
+			<li>Open Attribute Table.</li>
+			<li>Check table for the following fields and ADD if they are not present:</li>
+				<ul>
+					<li>VDE (dbl)</li>
+					<li>HDE (dbl)</li>
+					<li>POINT_QUALITY  (dbl)</li>
+					<li>STATION (Text, Default)</li>
+					<li>Description (Text, 10)</li>
+				</ul>
+		</ul>
+	<li>Check that the Stream_Features feature class is Z enabled.</li>
+		<ul>
+			<li>Add Stream_Features to the Control Panel</li>
+			<li>Right Click the feature class and select <strong>Properties</strong>.</li>
+			<li>On the <strong>Source</strong> tab, the Coordinates have Z Values: should be <strong>Yes</strong></li>
+			<li>If this is not the case, Use the Copy Features tool under the Data Management Tools, Features Toolbox to create a new feature class.</li>
+				<ul>
+					<li>Input Features: Stream_Features</li>
+					<li>Output Feature Class: Stream_Features_new</li>
+					<li>Environments: Z Values</li>
+					<li>Output has Z Values: Enabled</li>
+					<li>Click OK</li>
+				</ul>
+			<li>Rename Stream_Features to Stream_Features_orig.</li>
+			<li>Rename Stream_Features_new to Stream_Features.</li>
+		</ul>
+</ul>
+
 <hr>
 
 <h3>Channel Features</h3>
