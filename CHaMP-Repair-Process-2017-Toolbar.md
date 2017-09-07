@@ -53,7 +53,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 	<li>In the dialog box that opens, use the drop down menu; Select <strong>Topographic Data</strong>.</li>
 	<li>Click on the <Strong>Blue Box with the White Arrow</strong> on the right side of the dialog box for the following:</li>
 		<ul>
-			<li><strong>Topo.zip</strong></li>
+			<li><strong>TopoData.zip</strong></li>
 		</ul>
 	<li>This folder will go to your Downloads folder.</li>
         <li>From your <strong>Downloads</strong> folder, move the Topo.zip folder into the Visit ID folder for your visit and unzip. Keep a copy of the zipped folder in case you need to obtain an original file later.</li>
