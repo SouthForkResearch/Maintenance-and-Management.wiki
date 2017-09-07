@@ -59,6 +59,28 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
         <li>From your <strong>Downloads</strong> folder, move the Topo.zip folder into the Visit ID folder for your visit and unzip. Keep a copy of the zipped folder in case you need to obtain an original file later.</li>
 </ul>
 
+<hr>
+
+<h4>Checks/Repairs to do Before you Open the Survey with the CHaMP Toolbar</h4>
+
+<p>If the survey is from 2011 and has not been opened in a 2015 or 2016 toolbar version, the repairs listed below should be completed in ArcMap before you run any tools in the toolbar because some of the repairs listed below will prevent the several of the tools from running properly or may cause the CHaMP Toolbar or ArcMap to stop working.</p>
+<ul>
+        <li>Habitat_Units feature class should be called "Channel_Units"</li>
+        <ul>
+                 <li>Using Add Data or ArcCatalog, inside the TopoData > Topography > TIN0001 folder, check for Channel_Units.</li>
+                 <li>If it is called Habitat_Units, change the name of the shapefile.<li>
+        </ul>
+        <li>Check for the feature class "Breaklines"</li>
+        <ul>
+                 <li>Inside TopoData > CustomData, check for the feature class Breaklines.</li>
+                 <li>If the Soft_Breaklines and Hard_Breaklines feature class are present, but not Breaklines, copy the Hard_Breaklines feature class and rename to Breaklines. Open Breaklines in ArcMap.</li>
+                 <li>Add field <strong>LineType</strong> (Text, 4)</li>
+                 <li>Populate LineType field with "HARD"</li>
+                 <li>Append Soft_Breaklines to Breaklines feature class.</li>
+                 <li>Populate LineType field with "SOFT", where field value is null.</li>
+        </ul>
+</ul>
+
 <h4>Open the Survey in Workflow Manager</h4>
 <ul>
 	<li>Open ArcGIS and select the <strong>Workflow Manager</strong> icon from the Toolbar, which will dock the Workflow Manager into your ArcMap document.</li>
@@ -105,7 +127,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h3>Survey Features and Surfaces</h3></h3>
 
-<p>These are the underlying points and surfaces that help inform the creation of the Channel Features. Thus, these should be repaired first before going through the Workflow Manager in order.
+<p>These are the underlying points and surfaces that help inform the creation of the Channel Features. Thus, these should be repaired first before going through the Workflow Manager in order.</p>
 
 <h3>Recreate the DEM</h3>
 
