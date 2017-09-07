@@ -539,5 +539,5 @@ There are two options for repair:</li>
         <li>Click on the Visit ID number.</li>
         <li>Scroll down to "Upload" and use the drop-down menu to select "Topographic Data".</li>
         <li>Click "Select Files" and navigate to the folder with your repaired TopoData folder in it.</li>
-        <li>Send the TopoData folder to a zipped folder. The zipped folder name should match whatever file name exists for the Topo Data folder currently found under Topographic Data for the Visit ID. Save the original Topo Data zip folder somewhere else if desired or delete.</li>
+        <li>Inside the TopoData folder, send the contents of the TopoData folder to a zipped folder and name it "TopoData.zip" so that the structure is TopoData.zip > Topo folders, project.rs.xml, etc.</li>
         <li>Once you select the zipped TopoData folder, finish the upload by clicking the green "Upload" button, and then the Progress bar should show when it has finished loading to the Field Data Explorer. This will replace the old TopoData.zip folder on the website with your new, repaired version.</li>
