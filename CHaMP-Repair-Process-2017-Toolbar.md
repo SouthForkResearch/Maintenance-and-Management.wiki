@@ -72,8 +72,9 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
         </ul>
         <li>Check for the feature class "Breaklines"</li>
         <ul>
-                 <li>Inside TopoData > CustomData, check for the feature class Breaklines.</li>
-                 <li>If the Soft_Breaklines and Hard_Breaklines feature class are present, but not Breaklines, copy the Hard_Breaklines feature class and rename to Breaklines. Open Breaklines in ArcMap.</li>
+                 <li>Inside TopoData > SurveyData, check for the feature class Breaklines.</li>
+                 <li>Go to the CustomData folder, where the Soft_Breaklines and Hard_Breaklines feature class should be present. Copy the Hard_Breaklines feature class and rename to Breaklines.</li>
+                 <li>Move Breaklines into the SurveyData folder and open in ArcMap.</li>
                  <li>Add field <strong>LineType</strong> (Text, 4)</li>
                  <li>Populate LineType field with "HARD"</li>
                  <li>Append Soft_Breaklines to Breaklines feature class.</li>
