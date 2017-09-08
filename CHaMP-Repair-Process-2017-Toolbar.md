@@ -306,10 +306,11 @@ There are two options for repair:</li>
 				<ul>
 					<li>VDE (dbl)</li>
 					<li>HDE (dbl)</li>
-					<li>POINT_QUALITY  (dbl)</li>
+					<li>PQuality* (dbl)</li>
 					<li>STATION (Text, Default)</li>
-					<li>Description (Text, 10)</li>
-				</ul>
+					<li>Code (Text, 10)*</li>                           				
+                               </ul>
+                        <li> * = New to 2017 toolbar</li>
 		</ul>
 	<li>Check that the Stream_Features feature class is Z enabled.</li>
 		<ul>
