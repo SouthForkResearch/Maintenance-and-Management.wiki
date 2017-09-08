@@ -93,7 +93,6 @@ Created by: Jean M. Olson, South Fork Research, Inc.</p>
 <h4>SurveyInfo Table Updates</h4>
 <ul>
 	<li>Open the Attribute Table and review for the following field headings, if they are not present add them.</li>
-
 		<ul>
 			<li>Note: These 4 field additions should be automatically completed with toolbar version 6.0.19.0, however it is a good idea to double check that this occurred with your first survey.</li>
 			<li>If field <strong>Organziation</strong> is present.</li>
