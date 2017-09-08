@@ -68,7 +68,8 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
         <li>Habitat_Units feature class should be called "Channel_Units"</li>
         <ul>
                  <li>Inside the TopoData > Topography > TIN0001 folder, check for Channel_Units.</li>
-                 <li>If it is called Habitat_Units, change the name of the shapefile.</li>
+                 <li>If it is called not present, go to the TopoData > SurveyData folder.</li>
+                 <li>Copy the Habitat_Units feature class, change the name to Channel_Units, and move it into the Topography > TIN0001 folder.</li>
         </ul>
         <li>Check for the feature class "Breaklines"</li>
         <ul>
