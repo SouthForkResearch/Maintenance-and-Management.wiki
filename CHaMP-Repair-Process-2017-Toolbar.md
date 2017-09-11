@@ -400,7 +400,7 @@ There are two options for repair:</li>
 <p><strong>Editing an Existing Wetted Extent/Bankfull Extent</strong></p>
 <ul>	
         <li>If the Wetted Extent appears to have been created with the Slider tool and looks good, you can also choose to keep it.</li>
-        <li><strong>FIRST</strong>, you will have to use the Copy Features tool under the Data Management Tools > Features Toolbox to recreate the WExtent as a new feature class with the Z-values disabled. Call it "WExtent" and save the old WExtent as "WExtent_ZM" or similar. This is an artifact of when the data was formatted inside a survey geodatase.</li>
+        <li><strong>FIRST</strong>, you will have to use the Copy Features tool under the Data Management Tools > Features Toolbox to recreate the WExtent as a new feature class with the M and Z values disabled. Call it "WExtent" and save the old WExtent as "WExtent_ZM" or similar. This is an artifact of when the data was formatted inside a survey geodatase.</li>
 	<li>Check to make sure it is NOT a multi-part feature (one record for multiple polygons) and explode if necessary.</li>
 	<li>If after exploding, you get very small polygons outside the primary polygon. These may be artifacts of the survey point density and are not real. Based on your review of the DEM, you can remove them.</li>
 	<li>Check Attribute Table for the ExtentType field (this is added automatically if you recreate the Wetted Extent).</li>
