@@ -121,13 +121,30 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
         <li>The tool will usually save these settings as you continue using the Workflow Manager to run processes, so if there are layers that continue to be added to the ToC when you no longer wish to view them, go back into the Survey Project Layer Manager, select "Unselect all layers in the tree below" and hit "Update Table of Contents" to clear out everything from the ToC.</li>
 </ul>
 
+<h4>Missing Features</h4>
+<ul>
+Any feature required for repair (ie. from the section "<u>Checks/Repairs to do Before you Open the Survey with the CHaMP Toolbar</u>" above or "<u>Survey Features and Surface</u>" below) found to be missing during repair should be acquired by:    
+         <ul>
+         <li>Downloading the survey geodatabase (not corrected) for the visit ID from the CHaMP Monitoring website.</li>
+         <li>Unzip the geodatabase into the Visit ID folder.</li>
+         <li>Add the feature class to the ToC and use the Export > Data function to export the feature class as a shapefile into the TopoData folder.</li>
+         <li>Note: Naming conventions and folder structure must match the standard formatting in the TopoData folder. This should either be indicated in the repair documentation, or another TopoData folder can be referenced.</li>
+         </ul>
+This is caused by an error during the export process of the pre-2017 data being transferred from survey geodatabase format to the shapefile TopoData folder formatting for the 2017 Toolbar. You can confirm whether this is the case inside the xml document. It will indicate a message such as:
+         <ul>
+              <FeatureClass exported="False">    
+              <Source>D:\CHaMP_Data_API\2012\Tucannon\CBW05583-169855\VISIT_752\Topo\SurveyGeoDatabase_Transformation.gdb\Transformation01\Stream_Features_Transformation01</Source>
+              <Message>No Features found</Message>
+         </ul>
+</ul>
+
 <h4>Order of Repair and Dependencies</h4>	
 
 <p>The following is the suggested order for repair. Generally, you should follow the order of operations outlined in the Workflow Manager. However, some fixes may affect other files in the data and require recreation or editing of related features. This document will attempt to provide an outline of which features are dependent on or affected by other features. This will be noted in an "<u>Affected Layers</u>" section for each layer. If this section is not listed, that means this feature does not affect other features in the Topo Data folder.</p>
 
 <hr>
 
-<h3>Survey Features and Surfaces</h3></h3>
+<h3>Survey Features and Surfaces</h3>
 
 <p>These are the underlying points and surfaces that help inform the creation of the Channel Features. Thus, these should be repaired first before going through the Workflow Manager in order.</p>
 
@@ -383,6 +400,7 @@ There are two options for repair:</li>
 <p><strong>Editing an Existing Wetted Extent/Bankfull Extent</strong></p>
 <ul>	
         <li>If the Wetted Extent appears to have been created with the Slider tool and looks good, you can also choose to keep it.</li>
+        <li><strong>FIRST</strong>, you will have to use the Copy Features tool under the Data Management Tools > Features Toolbox to recreate the WExtent as a new feature class with the Z-values disabled. Call it "WExtent" and save the old WExtent as "WExtent_ZM" or similar. This is an artifact of when the data was formatted inside a survey geodatase.</li>
 	<li>Check to make sure it is NOT a multi-part feature (one record for multiple polygons) and explode if necessary.</li>
 	<li>If after exploding, you get very small polygons outside the primary polygon. These may be artifacts of the survey point density and are not real. Based on your review of the DEM, you can remove them.</li>
 	<li>Check Attribute Table for the ExtentType field (this is added automatically if you recreate the Wetted Extent).</li>
