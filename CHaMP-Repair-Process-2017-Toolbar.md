@@ -130,11 +130,11 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
                  <li>Add the feature class to the ToC and use the Export > Data function to export the feature class as a shapefile into the TopoData folder.</li>
                  <li>Note: Naming conventions and folder structure must match the standard formatting in the TopoData folder. The naming and structure should either be indicated in the repair documentation, or another TopoData folder can be referenced.</li>
          </ul>
-         <li>This is caused by either an error during the export process of the pre-2017 data while being transferred from survey geodatabase format to the TopoData folder format for the 2017 Toolbar, or because the feature did not exist in the geodatabase. You can confirm the feature class was not transferred inside the xml document. It will indicate missing features with a message such as:
+         <li>This is caused by either an error during the export process of the pre-2017 data from survey geodatabase format to the TopoData folder format for the 2017 Toolbar, or because the feature did not exist in the geodatabase. You can confirm the feature class was not transferred inside the xml document. It will indicate missing features with a message such as:
          <ul>
-              <li><FeatureClass exported="False"></li> 
-              <li><Source>D:\CHaMP_Data_API\2012\Tucannon\CBW05583-169855\VISIT_752\Topo\SurveyGeoDatabase_Transformation.gdb\Transformation01\Stream_Features_Transformation01</Source></li>
-              <li><Message>No Features found</Message></li>
+              <li> < FeatureClass exported="False" > </li> 
+              <li> < Source>D:\CHaMP_Data_API\2012\Tucannon\CBW05583-169855\VISIT_752\Topo\SurveyGeoDatabase_Transformation.gdb\Transformation01\Stream_Features_Transformation01< /Source ></li>
+              <li> < Message >No Features found</ Message > </li>
          </ul>
 </ul>
 
