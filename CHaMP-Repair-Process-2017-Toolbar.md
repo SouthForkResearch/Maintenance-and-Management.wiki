@@ -600,7 +600,7 @@ There are two options for repair:</li>
 <ul>
 	<li>The Assoc3DPQ raster is missing. Only for pre-2014 surveys.</li>
 	<li>The desired number of bankfull points (20) has not been met.</li>
-        <li>Load Survey Data to Geodatase shows a red 'x' or warning '!' next to the tool in the Workflow Manager. Only for 2011 surveys.</li>
+        <li>Load Survey Data to Geodatabase shows a red 'x' or warning '!' next to the tool in the Workflow Manager. Only for 2011 surveys.</li>
 </ul>
 
 <hr>
