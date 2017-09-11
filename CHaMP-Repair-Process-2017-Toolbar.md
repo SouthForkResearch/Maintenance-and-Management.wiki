@@ -123,18 +123,18 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Missing Features</h4>
 <ul>
-Any feature required for repair (ie. from the section "<u>Checks/Repairs to do Before you Open the Survey with the CHaMP Toolbar</u>" above or "<u>Survey Features and Surface</u>" below) found to be missing during repair should be acquired by:    
+         <li>Any feature required for repair (ie. from the section "<u>Checks/Repairs to do Before you Open the Survey with the CHaMP Toolbar</u>" above or "<u>Survey Features and Surface</u>" below) found to be missing during repair should be acquired by:    
          <ul>
-         <li>Downloading the survey geodatabase (not corrected) for the visit ID from the CHaMP Monitoring website.</li>
-         <li>Unzip the geodatabase into the Visit ID folder.</li>
-         <li>Add the feature class to the ToC and use the Export > Data function to export the feature class as a shapefile into the TopoData folder.</li>
-         <li>Note: Naming conventions and folder structure must match the standard formatting in the TopoData folder. This should either be indicated in the repair documentation, or another TopoData folder can be referenced.</li>
+                 <li>Downloading the survey geodatabase (not corrected) for the visit ID from the CHaMP Monitoring website.</li>
+                 <li>Unzip the geodatabase into the Visit ID folder.</li>
+                 <li>Add the feature class to the ToC and use the Export > Data function to export the feature class as a shapefile into the TopoData folder.</li>
+                 <li>Note: Naming conventions and folder structure must match the standard formatting in the TopoData folder. The naming and structure should either be indicated in the repair documentation, or another TopoData folder can be referenced.</li>
          </ul>
-This is caused by an error during the export process of the pre-2017 data being transferred from survey geodatabase format to the shapefile TopoData folder formatting for the 2017 Toolbar. You can confirm whether this is the case inside the xml document. It will indicate a message such as:
+         <li>This is caused by either an error during the export process of the pre-2017 data while being transferred from survey geodatabase format to the TopoData folder format for the 2017 Toolbar, or because the feature did not exist in the geodatabase. You can confirm the feature class was not transferred inside the xml document. It will indicate missing features with a message such as:
          <ul>
-              <FeatureClass exported="False">    
-              <Source>D:\CHaMP_Data_API\2012\Tucannon\CBW05583-169855\VISIT_752\Topo\SurveyGeoDatabase_Transformation.gdb\Transformation01\Stream_Features_Transformation01</Source>
-              <Message>No Features found</Message>
+              <li><FeatureClass exported="False"></li> 
+              <li><Source>D:\CHaMP_Data_API\2012\Tucannon\CBW05583-169855\VISIT_752\Topo\SurveyGeoDatabase_Transformation.gdb\Transformation01\Stream_Features_Transformation01</Source></li>
+              <li><Message>No Features found</Message></li>
          </ul>
 </ul>
 
