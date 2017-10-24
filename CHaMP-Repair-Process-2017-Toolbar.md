@@ -61,6 +61,8 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <hr>
 
+<h3>Opening Surveys in ArcMap</h3>
+
 <h4>Checks/Repairs to do Before you Open the Survey with the CHaMP Toolbar</h4>
 
 <p>If the survey is from 2011 and has not been opened in a 2015 or 2016 toolbar version, the repairs listed below should be completed in ArcMap before you run any tools in the toolbar because these issues will prevent several of the tools from running properly or may cause the CHaMP Toolbar or ArcMap to stop working.</p>
