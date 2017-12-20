@@ -20,43 +20,35 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
         <li>The Add-In Manager is where you will select the CHaMP toolbar as an add-in (upload from file). </li>
 </ul>
 
+<h4>Obtain Topo Survey Data</h4>
+<ul>
+	<li>Download the CHaMP Workbench [here](http://workbench.northarrowresearch.com/download.html)</li>
+        <li>Follow the instructions [here](http://workbench.northarrowresearch.com/Data_Menu/download_champ_data.html) on how to sync your Workbench with the latest survey data.</li>
+</ul>
+
 <h4>Create Folder Structure</h4>
 <ul>
-	<li>Open the CHaMP Workbench.</li>
-	<li>Choose the <strong>Tools</strong> menu, then <strong>Options</strong>.</li>
-	<li>Select the <strong>Folders</strong> tab and make sure the parameters are set to something similar to the following folders:</li>
+	<li>Create the following folders:</li>
 		<ul>
-			<li>Monitoring data: C:\CHaMP\MonitoringData</li>
+			<li>Monitoring Data: C:\CHaMP\MonitoringData</li>
 			<li>Input output folder: C:\CHaMP\InputOutputFiles</li>
 			<li>Temp workspace: C:\CHaMP\RBTTempFolder</li>
 		</ul>
-	<li>Click OK to return to the main dialog box.</li>
-	<li>Type the Visit ID number in the <strong>Visit ID</strong> box and hit Enter.</li>
-	<li>Right Click on the selected visit and Choose the menu option, <strong>Browse Monitoring Data Folder</strong>.</li>
+        <li>Open the CHaMP Workbench.</li>
+        <li>In the Workbench, type the Visit ID number in the <strong>Visit ID</strong> box and hit Enter.</li>
+	<li>Right Click on the selected visit and Choose the menu option, <strong>Download Topo and Hydro Data from cm.org</strong>.</li>
+        <li>You will only need the "Topo" folder, listed under "Field Folders". When syncing the Topo data, send the folder to the Monitoring Data directory.</li>
 	<li>The file will be created in <strong>MonitoringData</strong> folder in the following folder structure:</li>
 		<ul>
 			<li>Year</li>
 			<li>Watershed</li>
 			<li>Site ID</li>
-			<li>Visit_xxxx</li>			
+			<li>Visit_xxxx</li>
+                        <li>Topo</li>	
+                        <li>Field Folders</li>	
+                        <li>TopoData.zip</li>	
 		</ul>
-</ul>
-
-<h4>Obtain Topo Survey Data</h4>
-<ul>
-	<li>Login to www.champmonitoring.org.</li>
-	<li>Choose the watershed where your visit occurs from the <strong>Watershed</strong> dropdown menu.</li>
-        <li>Choose the year your visit occurs from the <strong>Year</strong> dropdown menu on the right.</li>
-	<li>Once the page has fully loaded, Click on the <strong>Field Support</strong> tab, then the <strong>Data Check In</strong> tab.</li>
-	<li>Type the Visit ID number in the <strong>Visit ID</strong> field and hit Enter.</li>
-	<li>On the left side of the record you will see a <strong>Blue Cloud with a Down Arrow</strong>. Double Click on the cloud.</li>
-	<li>In the dialog box that opens, use the drop down menu; Select <strong>Topographic Data</strong>.</li>
-	<li>Click on the <Strong>Blue Box with the White Arrow</strong> on the right side of the dialog box for the following:</li>
-		<ul>
-			<li><strong>TopoData.zip</strong></li>
-		</ul>
-	<li>This folder will go to your Downloads folder.</li>
-        <li>From your <strong>Downloads</strong> folder, move the Topo.zip folder into the Visit ID folder for your visit and unzip. Keep a copy of the zipped folder in case you need to obtain an original file later.</li>
+        <li><strong>NOTES</strong>: There have been issues caused by the file path to the TopoData containing spaces, so you should either move the TopoData.zip folder to the "Topo" folder, OR change the name of the "Field Folders" folder to "FieldFolders" before extracting TopoData! It is also recommended that the file path to the TopoData not contain more than 100 characters.</li>
 </ul>
 
 <hr>
