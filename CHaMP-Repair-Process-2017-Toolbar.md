@@ -22,8 +22,14 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
 
 <h4>Obtain Topo Survey Data</h4>
 <ul>
-	<li>Download the CHaMP Workbench from: http://workbench.northarrowresearch.com/download.html</li>
-        <li>Follow the instructions on how to sync your Workbench with the latest survey data:  http://workbench.northarrowresearch.com/Data_Menu/download_champ_data.html</li>
+	<li>Download the CHaMP Workbench from:
+               <ul>
+                       <li>http://workbench.northarrowresearch.com/download.html</li>
+               </ul>
+        <li>Follow the instructions on how to sync your Workbench with the latest survey data:
+               <ul>
+                       <li>http://workbench.northarrowresearch.com/Data_Menu/download_champ_data.html</li>
+               </ul>
 </ul>
 
 <h4>Create Folder Structure</h4>
