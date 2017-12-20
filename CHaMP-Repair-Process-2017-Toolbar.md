@@ -48,7 +48,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
                         <li>Field Folders</li>	
                         <li>TopoData.zip</li>	
 		</ul>
-        <li><strong>NOTES</strong>: There have been issues caused by the file path to the TopoData containing spaces, so you should either move the TopoData.zip folder to the "Topo" folder, OR change the name of the "Field Folders" folder to "FieldFolders" before extracting TopoData! It is also recommended that the file path to the TopoData not contain more than 100 characters.</li>
+        <li><strong>NOTES</strong>: There have been issues caused by the file path to the TopoData containing spaces, so it is recommended to either move the "TopoData.zip" folder up to the "Topo" folder, OR change the name of the "Field Folders" folder to "FieldFolders" before extracting TopoData. It is also recommended that the file path to the TopoData not contain more than 100 characters.</li>
 </ul>
 
 <hr>
