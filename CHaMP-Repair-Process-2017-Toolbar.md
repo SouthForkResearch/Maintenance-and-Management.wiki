@@ -361,6 +361,7 @@ There are two options for repair:</li>
         <li>The red vertex (point) on the Thalweg line should be on the in point. If this is not the case, contact GIS Support staff.</li>
         <li>If you receive the message: "The start of the thalweg is more than the allowed horizontal distance from the inflow topo point," this should resolve itself if you recreate the Thalweg.</li>
         <li>If you receive the message: "The elevation at start of Thalweg is not the required elevation," and you have already verified that the "in" and "out" flow Topo Points are designated and on the correct ends of the survey extent, recreate the Thalweg.</li>
+        <li>BEFORE recreating a Thalweg, it is a good idea to save a copy of the original Thalweg (ie. copy and rename something like "Thalweg_Orig") and delete the original by going inside the Topography folder and editing. The Create a Thalweg tool often has issues overwriting the original Thalweg.</li>
 </ul>
 
 <p><strong>When to Repair</strong></p>
