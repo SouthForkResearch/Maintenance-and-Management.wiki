@@ -443,7 +443,8 @@ There are two options for repair:</li>
                 <li><strong>Surveys from 2014 and later</strong>: Islands are indicated with Edge of Water Points with Code "mw" and Bars with "br". Verify that only islands (not bars) are marked as Islands.
                 <li><strong>Surveys before 2014</strong>: Crews did not distinguish islands and bars, so if any gaps exist in the Wetted Extent, you must go to champmonitoring.org or the CHaMP workbench to determine if there were islands.</li>
                 <ul>
-                           <li>From the CHaMP Workbench, you can select the Visit ID then right-click to view "Visit Properties."</li>
+                           <li>From the CHaMP Workbench, you can select the Visit ID then right-click on the Visit to select "Filter For All Visits to This Site" to see if there are any visits from 2014 or later, which are more likely to have the islands marked correctly.</li>
+                           <li>Select the Visit ID then right-click to view "Visit Properties."</li>
                            <li>Open the Tab "Channel Units."</li>
                            <li>Each Channel Unit (designated under "Unit Number") has a "Segment Number."
                            <li>A "Segment Number" value of '1' means there were no islands; a value of '2' would indicate that the unit was split into multiple segments due to the presence of an island.
