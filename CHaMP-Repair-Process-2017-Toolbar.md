@@ -270,7 +270,9 @@ There are two options for repair:</li>
 </ul>
 
 <h3>Breaklines</h3>
-
+<ul>
+        <li>If there is not a field "Code" in the Breaklines feature class, add field <strong>Code</strong> (Text, 5). Populate it with the values in the "DESCRIPTIO" field and then delete the field.</li>
+</ul>
 <p><strong>If you have moved any Topo or Edge of Water points</strong></p>
 <ul>
         <li>You may need to move the ends of any Breaklines which fall on those points.</li>
