@@ -80,6 +80,7 @@ Created by: Arielle A. Gervasi, South Fork Research, Inc.</p>
                  <li>Populate LineType field with "HARD"</li>
                  <li>Append Soft_Breaklines to Breaklines feature class.</li>
                  <li>Populate LineType field with "SOFT" where field value is null.</li>
+                 <li>If there is not a field "Code" in the Breaklines feature class, add field <strong>Code</strong> (Text, 5). Populate it with the values in the "DESCRIPTIO" field and then delete the field.</li>
         </ul>
 </ul>
 
