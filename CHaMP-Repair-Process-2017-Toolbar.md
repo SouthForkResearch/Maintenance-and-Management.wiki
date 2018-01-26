@@ -525,7 +525,6 @@ There are two options for repair:</li>
 <p><strong>Recreating Channel Units</strong></p>
 <ul>
         <li>In most cases, this is the easiest way to repair channel unit polygons that need major reshaping to fit a new Wetted Extent or were not clipped to the original Wetted Extent.</li>
-        <li>If the fields Tier1, Tier2, GS_GT256, GS_65_255, GS_17_64, GS_3_16, GS_006_2, GS_LT006 are not present in the Channel_Units_Field feature class, they must either be added manually or will be automatically added in the Channel_Units_Field is recreated from the Channel_Units feature class. The Verify and Clip tool will not work without these fields added.</li>
         <li>To recreate the channel unit polygons, you must remove the original Channel Units, Channel_Units, and Channel_Units_Field from the ToC first.</li>
         <li>Run <strong>Digitize Channel Unit Polygons</strong> tool and check the box next to "Create new channel unit feature class".</li>
         <li>If the Channel Units Field layer shows that there are already channel unit polygons, double-click on the layer, go to the Source tab, and change the source to the newly generated Channel_Units_Field feature class, using "Set Data Source" if it is set to Channel_Units (this is a bug in the tool that is currently being repaired).</li>
