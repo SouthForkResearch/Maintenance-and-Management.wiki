@@ -536,9 +536,10 @@ There are two options for repair:</li>
 <p><strong>Editing Existing Channel Units</strong></p>
 <ul>
         <li>If the channel unit polygons only need a small amount of editing and are mostly clipped to the Wetted Extent, as in the case of overlapping channel units, editing can be done by hand.</li>
-        <li>If the fields Tier1, Tier2, GS_GT256, GS_65_255, GS_17_64, GS_3_16, GS_006_2, GS_LT006 are not present in the Channel_Units_Field feature class, they must be added manually. The Verify and Clip tool will not work without these fields added.</li>
-        <li>The polygons can be re-shaped and re-clipped by opening an Editor session (verify it is for the Channel_Units_Field feature class with the added fields listed above) and using the Reshape Feature Tool to edit the polygon(s) until outside the Wetted Extent or snapped to it. Run the <strong>Verify and Clip Channel Units</strong>
- tool to clip to the Wetted Extent when complete.</li>
+        <li>Run <strong>Digitize Channel Unit Polygons</strong> tool and DO NOT check the box next to "Create new channel unit feature class".</li>
+        <li>If the Channel Units Field layer shows that there are already channel unit polygons, double-click on the layer, go to the Source tab, and change the source to the newly generated Channel_Units_Field feature class, using "Set Data Source" if it is set to Channel_Units (this is a bug in the tool that is currently being repaired).</li>
+        <li>Now you can use Editor to edit the channel unit polygons if they are overlapping, etc.</li>
+        <li>When you are finished, close the Editor session and run the <strong>Verify and Clip Channel Units</strong> tool to clip the polygons to the Wetted Extent; this will add the missing Channel Unit attributes (GS_GT256, GS_65_255, GS_17_64, GS_3_16, GS_006_2, GS_LT006) to the layer that should be present in the Channel Unit csv document.</li>
 </ul>
 
 <h3>Stream Surfaces (TIN, DEM, Water Depth)</h3>
